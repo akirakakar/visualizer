@@ -152,7 +152,18 @@ td.cand.adopted,th.cand.adopted{background:#F4F8FB}
   padding:2px 0;letter-spacing:.03em;
 }
 .cand-name:focus{outline:2px solid var(--ai);outline-offset:2px;border-radius:2px}
-.cand-sub{display:flex;align-items:center;gap:10px;margin-top:3px}
+.cand-sub{display:flex;align-items:center;gap:10px;margin-top:3px;flex-wrap:wrap}
+.cand-q{display:flex;align-items:center;gap:6px;margin-top:1px}
+.round{font-size:11px;font-weight:600;color:#fff;background:var(--ink2);border-radius:100px;padding:0 8px;line-height:1.7}
+.qdate{border:none;background:transparent;font-family:inherit;font-size:11.5px;color:var(--muted);padding:0;width:118px}
+.qdate:focus{outline:2px solid var(--ai);outline-offset:1px;border-radius:2px}
+.nextq:hover{color:var(--ai) !important}
+.older{border:1px dashed var(--line2);background:#fff;border-radius:100px;font-size:10.5px;color:var(--muted);padding:0 7px;line-height:1.7}
+.older:hover{color:var(--ai);border-color:var(--ai)}
+.hid-tag{font-size:10.5px;color:var(--muted);border:1px solid var(--line2);border-radius:100px;padding:0 7px;line-height:1.7}
+th.is-hidden .cand-name{color:var(--muted);text-decoration:line-through}
+td.is-hidden>*{opacity:.45}
+.killcand:disabled{opacity:.35;cursor:not-allowed}
 .adopt{
   border:1px solid var(--line2);background:#fff;border-radius:100px;
   padding:1px 10px;font-size:11.5px;color:var(--muted);letter-spacing:.05em;
@@ -218,6 +229,7 @@ tr.row-money td.adopted,tr.row-rating td.adopted{background:#F4F8FB}
   padding:10px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ai);
 }
 .grant-btn{background:var(--ai);border-color:var(--ai);color:#fff}
+.grant code{font-family:ui-monospace,monospace;font-size:12px;background:#fff;border:1px solid #C3D3E0;border-radius:2px;padding:0 5px}
 .dirty{
   position:sticky;top:0;z-index:20;
   max-width:1400px;margin:12px auto 0;
@@ -306,6 +318,105 @@ dialog{border:1px solid var(--line2);border-radius:var(--radius);padding:20px;ma
 dialog textarea{width:100%;height:220px;font-family:ui-monospace,monospace;font-size:11.5px;border:1px solid var(--line2);border-radius:2px;padding:8px}
 dialog::backdrop{background:rgba(24,32,29,.4)}
 
+/* 見積の履歴と差額 */
+.delta{
+  display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;
+  padding:0 10px 7px;margin-top:-3px;
+  font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.5;
+}
+.up{color:#8E3B2A}
+.down{color:#3F6A4B}
+.hist-btn{
+  border:1px solid var(--line2);background:#fff;border-radius:100px;
+  padding:0 8px;font-size:11px;color:var(--ink2);line-height:1.6;
+}
+.hist-btn:hover{border-color:var(--ink2);color:var(--ink)}
+tr.row-diff td{background:#FCFCFA}
+tr.row-diff td.adopted{background:#F4F8FB}
+tr.row-diff th.prop{font-size:12px;color:var(--muted)}
+.diff{padding:7px 10px 8px;font-size:13px;font-variant-numeric:tabular-nums}
+.diff.base{color:var(--ai);font-weight:600}
+.diff.none{color:#BDC3BC}
+.diff .pct{font-size:11.5px;color:var(--muted);margin-left:6px}
+.diff .bar{height:4px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}
+.diff .bar i{display:block;height:100%;background:var(--ai);opacity:.5}
+.diff .bar i.base{opacity:1}
+.basesel{display:inline-flex;margin-left:6px;vertical-align:1px}
+.basesel button{
+  border:1px solid var(--line2);background:#fff;font-size:10.5px;padding:0 6px;color:var(--muted);line-height:1.7;
+}
+.basesel button:first-child{border-radius:2px 0 0 2px}
+.basesel button:last-child{border-radius:0 2px 2px 0;border-left:none}
+.basesel button.on{background:var(--ai);border-color:var(--ai);color:#fff}
+#hist h3{font-family:var(--jp-mincho);font-weight:500;font-size:16px;letter-spacing:.08em;margin:0 0 10px}
+#hist table{width:100%;border:1px solid var(--line2);border-radius:var(--radius)}
+#hist th,#hist td{padding:6px 9px;font-size:12.5px;border-right:none;vertical-align:middle}
+#hist th{background:#F6F7F3;color:var(--ink2);font-weight:500;text-align:left;font-size:11.5px}
+#hist td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#hist tr.cur td{background:#F4F8FB;font-weight:600}
+#hist .addq{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+#hist .addq input{
+  font-family:inherit;font-size:13px;padding:5px 8px;min-width:0;
+  border:1px solid var(--line2);border-radius:var(--radius);background:#fff;color:var(--ink);
+}
+#hist .addq input[type=date]{width:140px}
+#hist .addq input.amt{width:130px}
+#hist .addq input.note{flex:1 1 160px}
+#hist .q-note{border:none;background:transparent;font:inherit;width:100%;color:var(--ink2);padding:0}
+#hist .q-note:focus{outline:2px solid var(--ai);outline-offset:1px;border-radius:2px}
+
+/* 減額 */
+.subhead{font-family:var(--jp-mincho);font-size:15px;letter-spacing:.1em;font-weight:500;margin:24px 0 8px}
+.vbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.vchip{
+  border:1px solid var(--line2);background:#fff;border-radius:100px;padding:3px 12px;font-size:13px;color:var(--ink2);
+  display:inline-flex;gap:6px;align-items:baseline;
+}
+.vchip small{font-size:11px;color:var(--muted)}
+.vchip em{font-style:normal;font-size:10.5px;background:var(--amber);color:#fff;border-radius:100px;padding:0 6px}
+.vchip.on{border-color:var(--ai);color:var(--ai);font-weight:600;box-shadow:inset 0 0 0 1px var(--ai)}
+.vinfo{
+  display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;
+  background:var(--card);border:1px solid var(--line2);border-radius:var(--radius);padding:10px 12px;margin-bottom:12px;
+}
+.vinfo label{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--muted)}
+.vinfo input{
+  font-family:inherit;font-size:13.5px;padding:5px 8px;min-width:0;
+  border:1px solid var(--line2);border-radius:var(--radius);background:#fff;color:var(--ink);
+}
+.vinfo input.vtotal{width:150px;font-variant-numeric:tabular-nums}
+.vinfo input.vnote{width:220px}
+.vinfo .vacts{margin-left:auto;display:flex;gap:8px}
+body.ro .vinfo input{border-color:transparent;background:transparent}
+table.dtable thead th{min-width:0;font-size:12px;color:var(--ink2)}
+table.dtable td.c-line{min-width:260px}
+table.dtable td.c-line .cell{font-size:12.5px;font-family:ui-monospace,"SFMono-Regular",Menlo,var(--jp-gothic)}
+table.dtable td.c-room{min-width:130px;width:130px}
+table.dtable td.c-amt{min-width:130px;width:130px}
+table.dtable td.c-st{min-width:190px;width:190px}
+table.dtable td.c-long{min-width:220px}
+table.dtable td.c-del{width:44px;min-width:44px;border-right:none;text-align:center}
+.droom{
+  width:100%;border:none;background:transparent;font:inherit;font-size:13px;color:var(--ink2);
+  padding:8px 10px;
+}
+.droom:focus{outline:none;background:#FFFDF2;box-shadow:inset 0 0 0 2px var(--ai)}
+.seg{display:flex;padding:5px 6px;gap:2px}
+.seg button{
+  border:1px solid transparent;background:none;border-radius:2px;
+  padding:0 8px;height:28px;font-size:12.5px;color:#B5BBB3;
+}
+.seg button:hover{border-color:var(--line2)}
+.seg button.on[data-v="確定"]{background:var(--ai);border-color:var(--ai);color:#fff;font-weight:600}
+.seg button.on[data-v="検討中"]{border-color:var(--ink2);border-style:dashed;color:var(--ink);font-weight:600}
+.seg button.on[data-v="見送り"]{border-color:var(--line2);color:var(--ink2)}
+tr.st-done td{background:#F4F8FB}
+tr.st-skip td{opacity:.5}
+.money.neg{color:var(--ai)}
+.addrow{margin-top:12px}
+.dsum{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:baseline}
+.dsum .amt{font-size:24px}
+
 @media (max-width:620px){
   .title{font-size:23px}
   th.prop{width:104px;min-width:104px;max-width:104px;font-size:11.5px;padding:8px 7px}
@@ -317,7 +428,7 @@ dialog::backdrop{background:rgba(24,32,29,.4)}
 }
 @media print{
   body{background:#fff}
-  nav,.toolbar,.roomacts,.addfield,.addcand,.killcand,.hint,.stars .clr,.dirty,.grant{display:none !important}
+  nav,.toolbar,.roomacts,.addfield,.addcand,.killcand,.hint,.stars .clr,.dirty,.grant,.hist-btn,.basesel,.addrow,td.c-del,.vacts,.vbar .tool{display:none !important}
   .scroller{overflow:visible;border-color:#999}
   .room{page-break-after:always}
   thead th{position:static}
@@ -329,7 +440,7 @@ dialog::backdrop{background:rgba(24,32,29,.4)}
 
 <header>
   <h1 class="title">設備仕様くらべ</h1>
-  <p class="subtitle">南荻窪3丁目 / Shawood — キッチン・洗面・浴室の候補比較</p>
+  <p class="subtitle">南荻窪3丁目 / Shawood — キッチン・洗面・浴室・エアコンの候補比較と減額項目</p>
   <div class="toolbar">
     <span id="filebar"></span>
     <button class="tool" id="btn-print">印刷 / PDF</button>
@@ -338,6 +449,7 @@ dialog::backdrop{background:rgba(24,32,29,.4)}
     <span class="tool save-state" id="savestate"></span>
   </div>
   <div id="dirty" class="dirty" hidden></div>
+  <div id="notice" class="grant" hidden></div>
   <div id="grant" class="grant" hidden>
     <span id="grant-msg"></span>
     <button class="tool grant-btn" id="grant-btn">ファイルを開く</button>
@@ -356,6 +468,14 @@ dialog::backdrop{background:rgba(24,32,29,.4)}
   </div>
 </dialog>
 
+<dialog id="hist">
+  <h3 id="hist-title"></h3>
+  <div id="hist-body"></div>
+  <div style="margin-top:12px;display:flex;justify-content:flex-end">
+    <button class="tool" id="hist-close">閉じる</button>
+  </div>
+</dialog>
+
 <script>
 /* ============================================================
    保存先: window.storage → localStorage → メモリのみ
@@ -366,11 +486,12 @@ dialog::backdrop{background:rgba(24,32,29,.4)}
    ============================================================ */
 const SCHEMA = 2;
 
-function serialize(){
+/* data.json：部屋と候補 */
+function dataObj(st, savedAt){
   return {
     schema: SCHEMA,
-    savedAt: new Date().toISOString(),
-    rooms: state.rooms.map(r=>({
+    savedAt,
+    rooms: st.rooms.map(r=>({
       name: r.name,
       priority: r.pri || '中',
       fields: r.fields.map(f=>{
@@ -386,14 +507,66 @@ function serialize(){
           values[f.label] = x;
         });
         const o = {name:c.name};
+        if(c.quotedAt) o.quotedAt = c.quotedAt;
         if(c.adopted) o.adopted = true;
+        if(c.hidden) o.hidden = true;
         o.values = values;
+        if(c.q && c.q.length) o.priceHistory = c.q.map(q=>{
+          const e = {date:q.date||'', amount:q.amount||0};
+          if(q.note) e.note = q.note;
+          return e;
+        });
         return o;
       })
     }))
   };
 }
-const jsonText = () => JSON.stringify(serialize(), null, 2) + '\n';
+/* deductions.json：減額の版 */
+function dedObj(st, savedAt){
+  return {
+    schema: 1,
+    savedAt,
+    versions: (st.dv||[]).map(v=>{
+      const o = {name:v.name||'', date:v.date||''};
+      if(v.final) o.final = true;
+      o.estimateTotal = v.total||0;
+      o.confirmed = dedSum('確定', v);                // 書き出すだけ（読み込みでは items から計算し直す）
+      o.afterDeduction = (v.total||0) - o.confirmed;
+      o.refunds = refundSum(v);                       // 後からもらえるお金（見込み含む）。書き出すだけ
+      o.netCost = o.afterDeduction - o.refunds;      // 実質負担
+      if(v.note) o.note = v.note;
+      o.items = v.items.map(serializeDed);
+      o.refundItems = (v.refunds||[]).map(x=>{
+        const e = {name:x.name||'', amount:x.amount||0, status:x.status||'見込み'};
+        if(x.note) e.note = x.note;
+        return e;
+      });
+      return o;
+    })
+  };
+}
+function serializeDed(d){
+  const o = {line:d.line||''};
+  if(d.room) o.room = d.room;
+  o.before = d.before||0;
+  o.after = d.after||0;
+  o.amount = dedAmt(d);                    // 変更前 − 変更後。読みやすさのために書くだけで、読み込みでは使わない
+  if(d.removed) o.removed = d.removed;
+  o.status = d.status||'検討中';
+  if(d.note) o.note = d.note;
+  return o;
+}
+/* ブラウザ内の下書きだけは、両方を1つにまとめて持つ */
+function serialize(){
+  const o = dataObj(state, new Date().toISOString());
+  o.deductionVersions = dedObj(state, '').versions;
+  return o;
+}
+const fileText = o => JSON.stringify(o, null, 2) + '\n';
+const jsonText = () => fileText(dataObj(state, new Date().toISOString()));
+const dedText  = () => fileText(dedObj(state, new Date().toISOString()));
+const bodyOf = o => { const c = {...o}; delete c.savedAt; return JSON.stringify(c); };   // 中身が変わったかどうかは savedAt を除いて比べる
+let lastBody = {data:null, ded:null};      // いまファイルに入っている中身
 
 function deserialize(o){
   if(!o || !o.rooms) return null;
@@ -415,26 +588,55 @@ function deserialize(o){
             const f = byLabel[lab];
             if(f) v[f.id] = val;
           });
-          return {id:uid(), name:c.name||'', adopted:!!c.adopted, v};
+          const q = (c.priceHistory||[]).map(e=>({date:e.date||'', amount:num(e.amount), note:e.note||''}));
+          return {id:uid(), name:c.name||'', quotedAt:c.quotedAt||'', adopted:!!c.adopted, hidden:!!c.hidden, v, q};
         })
       };
-    })
+    }),
+    dv: o.deductionVersions
+      ? deserializeVersions(o.deductionVersions)                           // 下書き、または分ける前の data.json
+      : (o.deductions && o.deductions.length)                               // 版を分ける前の形
+        ? [{id:uid(), name:'第1版', date:'', final:false, total:0, note:'', items:o.deductions.map(deserializeDed), refunds:[]}]
+        : []
+  };
+}
+function deserializeVersions(vs){
+  return (vs||[]).map(v=>({
+    id:uid(), name:v.name||'', date:v.date||'', final:!!v.final,
+    total:num(v.estimateTotal), note:v.note||'', items:(v.items||[]).map(deserializeDed),
+    refunds:(v.refundItems||[]).map(x=>({id:uid(), name:x.name||'', amount:num(x.amount),
+      status:REFUND_STATUS.includes(x.status)?x.status:'見込み', note:x.note||''}))
+  }));
+}
+function deserializeDed(d){
+  return {
+    id:uid(), line:d.line ?? d.name ?? '', room:d.room||'',
+    before:num(d.before ?? d.amount), after:num(d.after ?? 0),             // 以前の形（amount だけ）も読む
+    removed:d.removed ?? d.impact ?? '',
+    status:DED_STATUS.includes(d.status)?d.status:'検討中', note:d.note||''
   };
 }
 
 /* ============================================================
-   保存: 指定したJSONファイルに直接読み書き（File System Access API）
-   使えない環境ではブラウザ内保存にフォールバック
+   保存先（どれか1つ）
+   - フォルダ：equipment フォルダを一度選ぶと、data.json と deductions.json に直接読み書きする
+     （File System Access API。Chrome / Edge / Arc。サーバー不要で index.html を直接開いてよい）
+   - serve.py：サーバー経由で同じ2つのファイルに読み書きする
+   - どちらも無ければブラウザ内の下書きだけ（ダウンロードして置き換える）
    ============================================================ */
 const KEY = 'setsubi-hikaku:v1';
-const FS_OK = typeof window !== 'undefined' && 'showSaveFilePicker' in window;
-let fileHandle = null;
-let needsGrant = false;
-let source = 'seed';        // file / repo / local / seed
+const FS_OK = typeof window !== 'undefined' && 'showDirectoryPicker' in window;
+let dirHandle = null;       // 選んだ equipment フォルダ
+let needsGrant = false;     // 前回のフォルダはあるが、開き直したので一度クリックが要る
+let sink = null;            // 書き込み先 {kind:'dir'|'server', write(path, text, keepalive)}
+let source = 'seed';        // sink / repo / local / seed
 let repoRaw = null;         // リポジトリ側の data.json
 
 const QS = new URLSearchParams(typeof location!=='undefined' ? location.search : '');
 const DATA_PATH = QS.get('data') || 'data.json';
+const DED_PATH  = QS.get('ded')  || 'deductions.json';
+let dedRaw = null;          // リポジトリ側の deductions.json
+let dedPending = false;     // 減額の変更が deductions.json に入っていない（serve.py なしのとき）
 
 /* 手元では編集でき、公開先（GitHub Pages など）では閲覧だけにする。
    ?edit=1 を付けたときだけ、公開先でも一時的に編集できる（保存はブラウザ内のみ）。 */
@@ -444,14 +646,39 @@ const IS_LOCAL = typeof location==='undefined' || location.protocol==='file:' ||
 const READONLY = !IS_LOCAL && QS.get('edit') !== '1';
 
 /* リポジトリ内の JSON を読む（GitHub Pages / ローカルサーバー） */
-async function fetchRepo(){
+async function fetchJson(path, ok){
   if(typeof location==='undefined' || location.protocol==='file:') return null;
   try{
-    const res = await fetch(DATA_PATH, {cache:'no-store'});
+    const res = await fetch(path, {cache:'no-store'});
     if(!res.ok) return null;
     const o = await res.json();
-    return o && o.rooms ? o : null;
+    return o && ok(o) ? o : null;
   }catch(e){ return null; }
+}
+const fetchRepo = () => fetchJson(DATA_PATH, o=>Array.isArray(o.rooms));
+const fetchDed  = () => fetchJson(DED_PATH,  o=>Array.isArray(o.versions));
+
+/* serve.py で開いていれば書き込める */
+async function probeServer(){
+  if(typeof location==='undefined' || location.protocol==='file:') return false;
+  try{
+    const res = await fetch('__save', {cache:'no-store'});
+    if(!res.ok) return false;
+    const o = await res.json();
+    return !!(o && o.writable);
+  }catch(e){ return false; }
+}
+async function writeServer(path, text, keepalive){
+  const res = await fetch(path, {
+    method:'PUT', body:text, keepalive:!!keepalive,
+    headers:{'Content-Type':'application/json; charset=utf-8'}
+  });
+  if(!res.ok){
+    let msg = res.status + '';
+    try{ msg = (await res.json()).error || msg; }catch(e){}
+    throw new Error(msg);
+  }
+  return true;
 }
 
 /* GitHub の編集画面をあてる */
@@ -509,40 +736,62 @@ async function perm(h, req){
   try{ return req ? await h.requestPermission({mode:'readwrite'}) : await h.queryPermission({mode:'readwrite'}); }
   catch(e){ return 'denied'; }
 }
-async function readHandle(h){
-  const f = await h.getFile();
-  const txt = (await f.text()).trim();
-  if(!txt) return null;
-  const o = JSON.parse(txt);
-  return o && o.rooms ? o : null;
+const baseName = p => String(p).split('/').pop();
+async function readDirJson(dir, path){
+  try{
+    const fh = await dir.getFileHandle(baseName(path));
+    const txt = (await (await fh.getFile()).text()).trim();
+    return txt ? JSON.parse(txt) : null;
+  }catch(e){
+    if(e.name==='NotFoundError') return null;
+    throw e;
+  }
 }
-async function writeHandle(text){
-  if(!fileHandle) return false;
-  if(await perm(fileHandle) !== 'granted') return false;
-  const w = await fileHandle.createWritable();
+async function writeDir(path, text){
+  const fh = await dirHandle.getFileHandle(baseName(path), {create:true});
+  const w = await fh.createWritable();
   await w.write(text);
   await w.close();
-  return true;
 }
+const DIR_SINK    = {kind:'dir',    write:(p,t)=>writeDir(p,t)};
+const SERVER_SINK = {kind:'server', write:(p,t,k)=>writeServer(p,t,k)};
+
+/* 2つのファイル。中身が変わった方だけ書く（savedAt だけの差分を作らない） */
+const PARTS = [
+  {k:'data', path:()=>DATA_PATH, obj:st=>dataObj(st,'')},
+  {k:'ded',  path:()=>DED_PATH,  obj:st=>dedObj(st,'')},
+];
+const changedParts = () => PARTS.filter(p=>bodyOf(p.obj(state))!==lastBody[p.k]);
+function partText(p){ const o = p.obj(state); o.savedAt = new Date().toISOString(); return fileText(o); }
 
 async function persist(){
-  const s = jsonText();
-  Local.set(s);                                   // 常に控えを残す
-  if(fileHandle){
-    try{
-      if(await writeHandle(s)){
-        source='file'; unsaved=0; handoff=false;
-        renderDirty(); renderFileBar();
-        flash(fileHandle.name + ' に保存しました');
-        return;
-      }
-      needsGrant = true; unsaved++; renderDirty(); renderFileBar();
-      flash('ファイルに書けませんでした。上のボタンで開き直してください');
+  clearTimeout(saveTimer); saveTimer = null;
+  const draft = fileText(serialize());
+  Local.set(draft);                               // 常に控えを残す
+  if(sink){
+    if(sink.kind==='dir' && await perm(dirHandle) !== 'granted'){
+      sink = null; needsGrant = true; unsaved++; renderDirty(); renderFileBar();
+      flash('フォルダに書けませんでした。上の「接続する」を押してください');
       return;
-    }catch(e){ unsaved++; renderDirty(); flash('ファイル保存に失敗：' + e.message); return; }
+    }
+    try{
+      const ch = changedParts();
+      for(const p of ch){
+        await sink.write(p.path(), partText(p));
+        lastBody[p.k] = bodyOf(p.obj(state));
+      }
+      unsaved=0; handoff=false; dedPending=false;
+      renderDirty(); renderFileBar();
+      if(ch.length) flash(ch.map(p=>baseName(p.path())).join('・') + ' に保存しました');
+    }catch(e){
+      unsaved++; renderDirty();
+      flash('ファイルに書けませんでした：' + e.message + (sink.kind==='server' ? '（serve.py が止まっていませんか）' : ''));
+    }
+    return;
   }
-  try{ if(window.storage){ await window.storage.set(KEY, s); } }catch(e){}
-  source = 'local'; renderFileBar();
+  dedPending = bodyOf(dedObj(state,'')) !== lastBody.ded;
+  try{ if(window.storage){ await window.storage.set(KEY, draft); } }catch(e){}
+  source = 'local'; renderFileBar(); renderDirty();
   flash(GH ? 'ブラウザ内に保存（コミットは「GitHubで更新」から）' : 'ブラウザ内に保存しました');
 }
 
@@ -558,7 +807,7 @@ function flash(msg){
 function renderDirty(){
   const el = document.getElementById('dirty');
   if(!el) return;
-  if(READONLY || unsaved === 0){
+  if(READONLY || (unsaved === 0 && !dedPending)){
     el.hidden = true;
     document.title = BASE_TITLE;
     return;
@@ -569,21 +818,32 @@ function renderDirty(){
   el.innerHTML = '';
 
   const msg = document.createElement('span');
+  const files = (unsaved ? `<b>${esc(DATA_PATH)}</b>` : '') + (unsaved && dedPending ? ' / ' : '') + (dedPending ? `<b>${esc(DED_PATH)}</b>` : '');
   msg.innerHTML = handoff
-    ? `コピーしました。GitHub に貼り付けてコミットするまで <b>${esc(DATA_PATH)}</b> には入りません。`
-    : `${unsaved}件の編集が <b>${esc(DATA_PATH)}</b> に入っていません。いまはこのブラウザの中だけです。`;
+    ? `書き出しました。リポジトリに置いてコミットするまで ${files} には入りません。`
+    : unsaved
+      ? `${unsaved}件の編集が ${files} に入っていません。いまはこのブラウザの中だけです。`
+      : `減額の変更が ${files} に入っていません。いまはこのブラウザの中だけです。`;
   el.appendChild(msg);
 
   const acts = document.createElement('span'); acts.className='dirty-acts';
-  if(GH)             acts.appendChild(mkBtn('GitHubで更新','tool warn', pushToGitHub));
-  else if(FS_OK)     acts.appendChild(mkBtn('JSONファイルに保存','tool warn', pickSaveFile));
-  acts.appendChild(mkBtn('ダウンロード','tool warn', downloadJson));
+  if(sink)           acts.appendChild(mkBtn('もう一度保存','tool warn', persist));
+  else if(FS_OK && !GH) acts.appendChild(mkBtn('equipment フォルダを開いて保存','tool warn', pickFolder));
+  if(unsaved && !sink){
+    if(GH)           acts.appendChild(mkBtn('GitHubで更新','tool warn', ()=>pushToGitHub('data')));
+    acts.appendChild(mkBtn(DATA_PATH + ' をダウンロード','tool warn', downloadJson));
+  }
+  if(dedPending && !sink){
+    if(GH)           acts.appendChild(mkBtn('GitHubで更新（減額）','tool warn', ()=>pushToGitHub('ded')));
+    acts.appendChild(mkBtn(DED_PATH + ' をダウンロード','tool warn', downloadDed));
+  }
   el.appendChild(acts);
 }
 
 /* 保存先の表示と操作 */
 const SRC_LABEL = {
-  file: ()=>`保存先 <b>${esc(fileHandle?fileHandle.name:'')}</b>`,
+  sink: ()=> (sink && sink.kind==='dir' ? `フォルダ「<b>${esc(dirHandle.name)}</b>」の ` : '')
+            + `<b>${esc(baseName(DATA_PATH))}</b>・<b>${esc(baseName(DED_PATH))}</b> に自動保存`,
   repo: ()=>`リポジトリの <b>${esc(DATA_PATH)}</b>`,
   local:()=>'ブラウザ内の下書き',
   seed: ()=> READONLY ? `<b>${esc(DATA_PATH)}</b> が読み込めませんでした` : '新規（未保存）'
@@ -594,7 +854,7 @@ function renderFileBar(){
   const g = document.getElementById('grant');
 
   const s = document.createElement('span'); s.className='fname';
-  const live = (source==='file' && !needsGrant) || source==='repo';
+  const live = source==='sink' || source==='repo';
   s.innerHTML = `<span class="dot${live?' live':''}"></span>` + SRC_LABEL[source]();
   bar.appendChild(s);
 
@@ -606,67 +866,98 @@ function renderFileBar(){
     g.hidden = true;
     return;
   }
-  if(FS_OK) bar.appendChild(mkBtn(fileHandle?'保存先を変える':'JSONファイルに保存','tool', pickSaveFile));
-  if(FS_OK) bar.appendChild(mkBtn('別のJSONを開く','tool', pickOpenFile));
+  if(sink){
+    if(sink.kind==='dir') bar.appendChild(mkBtn('フォルダを変える','tool', pickFolder));
+    g.hidden = true; return;
+  }
+  if(FS_OK)  bar.appendChild(mkBtn('equipment フォルダを開く','tool', pickFolder));
   if(!FS_OK) bar.appendChild(mkBtn('JSONを貼り付けて読み込む','tool', openPaste));
-  if(GH)     bar.appendChild(mkBtn('GitHubで更新','tool', pushToGitHub));
+  if(GH)     bar.appendChild(mkBtn('GitHubで更新','tool', ()=>pushToGitHub('data')));
   if(repoRaw && source!=='repo') bar.appendChild(mkBtn('リポジトリ版に戻す','tool', useRepo));
 
   g.hidden = !needsGrant;
   if(needsGrant){
     document.getElementById('grant-msg').textContent =
-      `前回の保存先「${fileHandle ? fileHandle.name : ''}」に接続するには、ブラウザの都合で一度クリックが必要です。`;
+      `前回のフォルダ「${dirHandle ? dirHandle.name : ''}」の data.json・deductions.json を読み込むには、ブラウザの都合で一度クリックが必要です。`;
   }
 }
 
-async function pickSaveFile(){
-  try{
-    const h = await window.showSaveFilePicker({
-      suggestedName: DATA_PATH,
-      types:[{description:'JSON', accept:{'application/json':['.json']}}]
-    });
-    fileHandle = h; needsGrant = false; source = 'file';
-    await IDB.set('handle', h);
-    await writeHandle(jsonText());
-    unsaved = 0; handoff = false;
-    renderDirty(); renderFileBar(); flash(h.name + ' に保存しました');
-  }catch(e){ if(e.name!=='AbortError') flash('保存先を設定できませんでした：'+e.message); }
+/* ファイルの中身で始める（フォルダ・serve.py 共通）。ブラウザ内の下書きは勝手には使わない */
+async function openFiles(dataRaw, dedRaw2, s){
+  sink = s; source = 'sink'; unsaved = 0; handoff = false; dedPending = false;
+  if(!dataRaw){                                         // 空のフォルダ：いまの内容で作る
+    lastBody = {data:null, ded:null};
+    await persist();
+    return;
+  }
+  state = withDv(migrate(deserialize(dataRaw)), dedRaw2);
+  activeVer = null;
+  const split = 'deductionVersions' in dataRaw || 'deductions' in dataRaw;   // 減額がまだ data.json に入っている
+  lastBody.data = split ? null : bodyOf(dataObj(state,''));
+  lastBody.ded  = dedRaw2 ? bodyOf(dedObj(state,'')) : null;
+  if(lastBody.data===null || lastBody.ded===null) await persist();      // deductions.json を作る / data.json から外す
+
+  const localRaw = Local.get();
+  const filesAt = [dataRaw.savedAt, dedRaw2 && dedRaw2.savedAt].map(x=>String(x||'')).sort().pop();
+  if(localRaw && String(localRaw.savedAt||'') > filesAt){
+    const tmp = migrate(deserialize(localRaw));
+    if(bodyOf(dataObj(tmp,''))!==lastBody.data || bodyOf(dedObj(tmp,''))!==lastBody.ded){
+      const when = new Date(localRaw.savedAt).toLocaleString('ja-JP');
+      notice(`このブラウザに、ファイルに入っていない下書きがあります（${esc(when)}）。いまはファイルの内容を表示しています。`, [
+        ['下書きを読み込んでファイルに書く', async ()=>{ state = tmp; activeVer = null; notice(); render(); await persist(); }, true],
+        ['下書きを捨てる', ()=>{ Local.set(fileText(serialize())); notice(); flash('下書きを捨てました'); }],
+      ]);
+      return;
+    }
+  }
+  notice();
 }
-async function pickOpenFile(){
+async function readFolder(d){
+  const a = await readDirJson(d, DATA_PATH);
+  if(a && !Array.isArray(a.rooms)) throw new Error(baseName(DATA_PATH) + ' の形が違います（rooms がありません）');
+  const b = await readDirJson(d, DED_PATH);
+  if(b && !Array.isArray(b.versions)) throw new Error(baseName(DED_PATH) + ' の形が違います（versions がありません）');
+  return [a, b];
+}
+async function pickFolder(){
   try{
-    const [h] = await window.showOpenFilePicker({
-      types:[{description:'JSON', accept:{'application/json':['.json']}}]
-    });
-    if(await perm(h,true) !== 'granted'){ flash('読み書きの許可が必要です'); return; }
-    const o = await readHandle(h);
-    fileHandle = h; needsGrant = false; source = 'file';
-    await IDB.set('handle', h);
-    if(o){ state = migrate(deserialize(o)); active = 0; }
-    renderFileBar(); render(); flash(h.name + ' を読み込みました');
-  }catch(e){ if(e.name!=='AbortError') flash('読み込めませんでした：'+e.message); }
+    const d = await window.showDirectoryPicker({id:'setsubi', mode:'readwrite'});
+    if(await perm(d,true) !== 'granted'){ flash('読み書きの許可が必要です'); return; }
+    const [a, b] = await readFolder(d);
+    if(!a && !confirm(`フォルダ「${d.name}」には ${baseName(DATA_PATH)} がありません。いまの内容で新しく作りますか？\n（リポジトリの equipment フォルダを選んでください）`)) return;
+    dirHandle = d; needsGrant = false;
+    await IDB.set('dir', d);
+    await openFiles(a, b, DIR_SINK);
+    renderFileBar(); renderDirty(); render();
+    flash(`フォルダ「${d.name}」につなぎました`);
+  }catch(e){ if(e.name!=='AbortError') flash('フォルダを開けませんでした：'+e.message); }
 }
 async function grantAndLoad(){
-  if(await perm(fileHandle,true) !== 'granted'){ flash('許可されませんでした'); return; }
+  if(await perm(dirHandle,true) !== 'granted'){ flash('許可されませんでした'); return; }
   try{
-    const o = await readHandle(fileHandle);
-    if(o){ state = migrate(deserialize(o)); active = 0; }
-    needsGrant = false; source = 'file';
-    renderFileBar(); render(); flash(fileHandle.name + ' から読み込みました');
+    const [a, b] = await readFolder(dirHandle);
+    needsGrant = false;
+    await openFiles(a, b, DIR_SINK);
+    renderFileBar(); renderDirty(); render();
+    flash(`フォルダ「${dirHandle.name}」から読み込みました`);
   }catch(e){ flash('読み込めませんでした：'+e.message); }
 }
 function useRepo(){
   if(!repoRaw) return;
   if(!confirm(`リポジトリの ${DATA_PATH} を読み直します。この画面の変更は失われます。`)) return;
-  state = migrate(deserialize(repoRaw)); active = 0; source='repo';
+  state = withDv(migrate(deserialize(repoRaw)), dedRaw); active = 0; source='repo';
+  lastBody.ded = bodyOf(dedObj(state,'')); dedPending = false; renderDirty();
   renderFileBar(); render(); flash('リポジトリ版を読み込みました');
 }
 
 /* GitHub の編集画面を開き、JSON はクリップボードへ */
-async function pushToGitHub(){
-  const text = jsonText();
+async function pushToGitHub(which){
+  const isDed = which==='ded';
+  const text = isDed ? dedText() : jsonText();
   let copied = false;
   try{ await navigator.clipboard.writeText(text); copied = true; }catch(e){}
-  const url = `https://github.com/${GH.slug}/edit/${GH.branch}/${GH.path}`;
+  const path = isDed ? GH.path.replace(/[^/]*$/, DED_PATH.split('/').pop()) : GH.path;
+  const url = `https://github.com/${GH.slug}/edit/${GH.branch}/${path}`;
   if(copied){
     window.open(url, '_blank', 'noopener');
     handoff = true; renderDirty();
@@ -688,7 +979,9 @@ const uid = () => Math.random().toString(36).slice(2,9);
 const F = (label,type,ph,p) => ({id:uid(), label, type, ph:ph||'', p:p||'中'});
 
 function kitchenFields(){return [
-  F('金額','money','','高'),
+  F('金額（積水）','money','積水から出た金額','高'),
+  F('定価','money','メーカーの定価','中'),
+  F('品番','long','見積に書かれた品番・型番（複数なら改行）','高'),
   F('L字','tri','','高'),
   F('デッド収納が使えるか','tri','','高'),
   F('積水オリジナルの有無','tri','','高'),
@@ -704,7 +997,9 @@ function kitchenFields(){return [
   F('評価','rating'),
 ];}
 function vanityFields(){return [
-  F('金額','money','','高'),
+  F('金額（積水）','money','積水から出た金額','高'),
+  F('定価','money','メーカーの定価','中'),
+  F('品番','long','見積に書かれた品番・型番（複数なら改行）','高'),
   F('間口サイズ','text','750 / 900 / 1200mm','高'),
   F('収納の使い方','long','タオル・掃除用具・ストックの居場所。引出しの仕切り','高'),
   F('デッド収納が使えるか','tri','','低'),
@@ -721,7 +1016,9 @@ function vanityFields(){return [
   F('評価','rating'),
 ];}
 function bathFields(){return [
-  F('金額','money','','高'),
+  F('金額（積水）','money','積水から出た金額','高'),
+  F('定価','money','メーカーの定価','中'),
+  F('品番','long','見積に書かれた品番・型番（複数なら改行）','高'),
   F('サイズ','text','1616 / 1620 / 1621','高'),
   F('収納・棚の使い方','long','カウンター有無・棚の位置・ボトルの置き方','高'),
   F('積水オリジナルの有無','tri','','高'),
@@ -736,7 +1033,28 @@ function bathFields(){return [
   F('Madoka コメント','long'),
   F('評価','rating'),
 ];}
-function cand(name){ return {id:uid(), name, adopted:false, v:{}}; }
+function airconFields(){return [
+  F('金額（積水）','money','積水から出た金額','高'),
+  F('定価','money','メーカーの定価','中'),
+  F('品番','long','見積に書かれた品番・型番（複数なら改行）','高'),
+  F('能力','text','畳数 / kW（例：14畳・4.0kW）','高'),
+  F('電源','text','100V / 200V'),
+  F('隠蔽配管','tri','','高'),
+  F('省エネ性能','text','APF・省エネ基準達成率'),
+  F('除湿・換気・加湿','text','再熱除湿 / 換気 / 加湿'),
+  F('自動お掃除','tri'),
+  F('特色','long'),
+  F('Akira コメント','long'),
+  F('Madoka コメント','long'),
+  F('評価','rating'),
+];}
+const AIRCON_ROOMS  = ['エアコン（LDK）','エアコン（書斎）','エアコン（子供部屋）','エアコン（主寝室）'];
+const AIRCON_BRANDS = {'エアコン（LDK）':['パナソニック','日立']};
+const AIRCON_DEFAULT = ['パナソニック','日立','施主支給'];
+const DED_STATUS = ['検討中','確定','見送り'];
+const REFUND_STATUS = ['見込み','確定','受領済み'];
+const refundSum = (v, sts) => ((v&&v.refunds)||[]).filter(x=>!sts || sts.includes(x.status)).reduce((t,x)=>t+(x.amount||0),0);
+function cand(name){ return {id:uid(), name, adopted:false, v:{}, q:[]}; }
 function room(name, fields, names, pri){
   return {id:uid(), name, fields, cands:names.map(cand), pri:pri||'中'};
 }
@@ -747,7 +1065,8 @@ function seed(){
     room('1階 洗面台', vanityFields(), ['LIXIL','TOTO','パナソニック'], '中'),
     room('2階 洗面台', vanityFields(), ['LIXIL','TOTO'], '低'),
     room('お風呂', bathFields(), ['TOTO','LIXIL','パナソニック'], '中'),
-  ]};
+    ...AIRCON_ROOMS.map(n=>room(n, airconFields(), AIRCON_BRANDS[n]||AIRCON_DEFAULT, '中')),
+  ], dv:[]};
 }
 
 /* 以前の保存データに、あとから足した項目・候補を補う */
@@ -780,7 +1099,6 @@ function migrate(s){
       /* キッチンの「収納の使い方」は デッド収納 と シンク下ゴミ箱 に分かれたので、空なら外す */
       const su = r.fields.find(f=>f.label==='収納の使い方');
       if(su && !r.cands.some(c=>c.v[su.id])) r.fields = r.fields.filter(f=>f!==su);
-      KITCHEN_BRANDS.forEach(n=>{ if(!r.cands.some(c=>c.name===n)) r.cands.push(cand(n)); });
       r.cands = r.cands.filter(c => !(['LIXIL','タカラスタンダード','TOTO'].includes(c.name) && Object.keys(c.v).length===0));
     }
     if(/洗面/.test(r.name)){
@@ -792,6 +1110,8 @@ function migrate(s){
       after('サイズ', F('収納・棚の使い方','long','カウンター有無・棚の位置・ボトルの置き方','高'));
     }
   });
+  s.dv = s.dv || [];
+  s.rooms.forEach(r=>r.cands.forEach(c=>{ if(!c.q) c.q = []; }));
   /* 床材は表から外した。以前の保存データに空のまま残っていたら消す（書き込みがあれば残す） */
   s.rooms = (s.rooms||[]).filter(r =>
     !(/^床材/.test(r.name||'') && !(r.cands||[]).some(c=>Object.keys(c.v||{}).length))
@@ -810,7 +1130,7 @@ let saveTimer;
 
 function save(){
   if(READONLY) return;
-  if(!fileHandle){ unsaved++; handoff = false; renderDirty(); }
+  if(!sink){ unsaved++; handoff = false; renderDirty(); }
   clearTimeout(saveTimer);
   saveTimer = setTimeout(persist, 700);
 }
@@ -821,7 +1141,97 @@ function save(){
 const yen = n => '¥' + (n||0).toLocaleString('ja-JP');
 const num = s => { const n = parseInt(String(s).replace(/[^\d-]/g,''),10); return isNaN(n)?0:n; };
 const get = (c,f) => c.v[f.id];
-const roomTotal = r => { const a = r.cands.find(c=>c.adopted); const mf = r.fields.find(f=>f.type==='money'); return a&&mf ? num(get(a,mf)) : 0; };
+const priceField = r => r.fields.find(f=>f.type==='money');                       // 1つ目の金額＝積水から出た金額。合計・差額はこれで出す
+const listField  = r => r.fields.find(f=>f.type==='money' && /定価/.test(f.label));   // 定価（あれば値引きを出す）
+const priceOf = (c,r) => { const mf = priceField(r); return mf ? num(get(c,mf)) : 0; };
+const roomTotal = r => { const a = r.cands.find(c=>c.adopted); return a ? priceOf(a,r) : 0; };
+const today = () => new Date().toLocaleDateString('sv-SE');           // YYYY-MM-DD
+const signed = n => (n>0?'+':n<0?'−':'±') + yen(Math.abs(n));
+const pct = (n,base) => base ? (n>0?'+':n<0?'−':'±') + (Math.abs(n)/base*100).toFixed(1) + '%' : '';
+const mdate = d => d ? d.replace(/^\d{4}-0?(\d+)-0?(\d+)$/,'$1/$2') : '以前';
+
+/* ============================================================
+   見積の履歴
+   金額を書き換えると、前の金額は履歴に残る（日付つき）。
+   同じ日のうちの打ち直しは訂正として、最後の1件を上書きするだけ。
+   ============================================================ */
+function quotes(c,r){
+  const cur = priceOf(c,r);
+  const q = (c.q||[]).slice();
+  if(cur && (!q.length || q[q.length-1].amount!==cur)) q.push({date:'', amount:cur, note:''});   // 手で JSON を直したとき
+  return q;
+}
+function setPrice(c, r, n, opt){
+  const mf = priceField(r); if(!mf) return false;
+  opt = opt || {};
+  const old = num(get(c,mf));
+  const date = opt.date || today();
+  if(!c.q) c.q = [];
+  if(n === old && !opt.explicit) return false;
+  if(n){
+    const last = c.q[c.q.length-1];
+    if(!opt.explicit && last && last.date===date){
+      last.amount = n;
+      const prev = c.q[c.q.length-2];
+      if(prev && prev.amount===n) c.q.pop();                    // 打ち直したら元に戻っただけ
+    }else if(old || c.q.length || opt.explicit){
+      if(!c.q.length && old) c.q.push({date:'', amount:old, note:''});
+      c.q.push({date, amount:n, note:opt.note||''});
+      c.q.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    }
+  }
+  const last = c.q[c.q.length-1];
+  c.v[mf.id] = (n && last) ? last.amount : n;                  // 過去の日付で足したときは最新が残る
+  return true;
+}
+
+/* 同じメーカーの見積が何回目か（列の順）。1列しかなければ null */
+const norm = x => String(x||'').normalize('NFKC').replace(/\s+/g,'');
+function roundOf(r,c){
+  if(!norm(c.name)) return null;
+  const same = r.cands.filter(x=>norm(x.name)===norm(c.name));
+  if(same.length<2) return null;
+  const i = same.indexOf(c);
+  return {n:i+1, prev:same[i-1]||null};
+}
+const candLabel = (r,c) => { const rd = roundOf(r,c); return (c.name||'（名称未入力）') + (rd ? `（${rd.n}回目）` : ''); };
+
+/* ============================================================
+   表示の切り替え（閲覧する人ごとの好み。data.json には入れない）
+   - 非表示にした候補を出すか
+   - 同じメーカーは最新の見積だけにするか（採用した回はいつも出す）
+   候補を「非表示」にすること自体は決定なので data.json に入る（hidden: true）
+   ============================================================ */
+const VIEW_KEY = 'setsubi-view:v1';
+const view = (()=>{ try{ return Object.assign({latestOnly:false, showHidden:false}, JSON.parse(localStorage.getItem(VIEW_KEY)||'{}')); }catch(e){ return {latestOnly:false, showHidden:false}; } })();
+function setView(k, v){ view[k] = v; try{ localStorage.setItem(VIEW_KEY, JSON.stringify(view)); }catch(e){} render(); }
+const isVisible = c => !c.hidden || view.showHidden;
+/* 同じメーカーで、見えている中でいちばん後ろの列が最新 */
+function sameMaker(r,c){ return norm(c.name) ? r.cands.filter(x=>norm(x.name)===norm(c.name) && isVisible(x)) : [c]; }
+const isLatest = (r,c) => { const s = sameMaker(r,c); return s[s.length-1]===c; };
+function shownCands(r){
+  return r.cands.filter(c => isVisible(c) && (!view.latestOnly || c.adopted || isLatest(r,c)));
+}
+/* 最新だけ表示のとき、この列の陰に隠れている過去の見積の数 */
+const olderHidden = (r,c) => view.latestOnly && isLatest(r,c) ? sameMaker(r,c).filter(x=>x!==c && !x.adopted).length : 0;
+
+/* 同じ部屋の中での比較の基準：採用 / 最安 */
+let diffBase = 'adopted';
+function baseline(r){
+  const priced = r.cands.filter(c=>!c.hidden && priceOf(c,r));
+  if(!priced.length) return null;
+  const a = r.cands.find(c=>c.adopted);
+  if(diffBase==='adopted' && a && priceOf(a,r)) return a;
+  return priced.reduce((m,c)=>priceOf(c,r)<priceOf(m,r)?c:m);
+}
+
+/* 描画し直しても、入力中のセルからフォーカスが外れないように */
+function rerender(){
+  const a = document.activeElement;
+  const k = a && a.dataset ? a.dataset.k : null;
+  render();
+  if(k){ const el = document.querySelector(`[data-k="${k}"]`); if(el) el.focus(); }
+}
 
 /* ============================================================
    行き先（#部屋名）
@@ -830,12 +1240,14 @@ const roomTotal = r => { const a = r.cands.find(c=>c.adopted); const mf = r.fiel
    タブの切り替えは replaceState なので、戻るボタンは呼び出し元に返る
    ============================================================ */
 const SUM_HASH = '総括';
+const DED_HASH = '減額';
 function hashTarget(){
   let h = '';
   try{ h = decodeURIComponent((location.hash||'').replace(/^#/,'')).trim(); }catch(e){ return null; }
   if(!h) return null;
   if(h===SUM_HASH || /^(sum|summary)$/i.test(h)) return 'sum';
-  const norm = x => String(x||'').replace(/\s+/g,'');
+  if(/^減額/.test(h) || /^(ded|deductions?)$/i.test(h)) return 'ded';
+  const norm = x => String(x||'').normalize('NFKC').replace(/\s+/g,'');   // (LDK) と（LDK）を同じに扱う
   const rooms = state.rooms || [];
   let i = rooms.findIndex(r => norm(r.name)===norm(h));
   if(i<0) i = rooms.findIndex(r => norm(r.name).includes(norm(h)));   // 「洗面」だけでも拾う
@@ -849,7 +1261,7 @@ function applyHash(){
   return true;
 }
 function syncHash(){
-  const name = active==='sum' ? SUM_HASH : (state.rooms[active]||{}).name;
+  const name = active==='sum' ? SUM_HASH : active==='ded' ? DED_HASH : (state.rooms[active]||{}).name;
   if(!name) return;
   try{ history.replaceState(null, '', '#' + encodeURIComponent(name)); }catch(e){}   // file:// では失敗することがある
 }
@@ -867,6 +1279,11 @@ function renderTabs(){
     b.onclick = ()=>{ active=i; render(); };
     nav.appendChild(b);
   });
+  const d = document.createElement('button');
+  d.textContent = '減額';
+  d.setAttribute('aria-selected', active==='ded');
+  d.onclick = ()=>{ active='ded'; render(); };
+  nav.appendChild(d);
   const s = document.createElement('button');
   s.textContent = '総括';
   s.setAttribute('aria-selected', active==='sum');
@@ -887,12 +1304,13 @@ function renderTabs(){
 }
 
 function render(){
-  if(active!=='sum' && !state.rooms[active]) active = 0;
+  if(active!=='sum' && active!=='ded' && !state.rooms[active]) active = 0;
   syncHash();
   renderTabs();
   const view = document.getElementById('view');
   view.innerHTML = '';
   if(active==='sum'){ view.appendChild(renderSummary()); return; }
+  if(active==='ded'){ view.appendChild(renderDeductions()); return; }
   view.appendChild(renderRoom(state.rooms[active]));
 }
 
@@ -917,8 +1335,8 @@ function renderRoom(r){
   meta.className='roommeta';
   const adopted = r.cands.find(c=>c.adopted);
   meta.innerHTML = adopted
-    ? `採用：<b>${esc(adopted.name)}</b>　${roomTotal(r)?yen(roomTotal(r)):'金額未入力'}`
-    : `候補 ${r.cands.length} 件　<span style="color:var(--muted)">まだ採用を決めていません</span>`;
+    ? `採用：<b>${esc(candLabel(r,adopted))}</b>　${roomTotal(r)?yen(roomTotal(r)):'金額未入力'}`
+    : `候補 ${r.cands.filter(c=>!c.hidden).length} 件　<span style="color:var(--muted)">まだ採用を決めていません</span>`;
   const acts = document.createElement('div');
   acts.className='roomacts';
 
@@ -934,6 +1352,10 @@ function renderRoom(r){
   priWrap.appendChild(priSel);
   acts.appendChild(priWrap);
 
+  const nHidden = r.cands.filter(c=>c.hidden).length;
+  const hasRounds = r.cands.some(c=>roundOf(r,c));
+  if(hasRounds) acts.appendChild(mkBtn('最新の見積のみ','tool'+(view.latestOnly?' on':''), ()=>setView('latestOnly', !view.latestOnly)));
+  if(nHidden)   acts.appendChild(mkBtn(`非表示 ${nHidden}件も表示`,'tool'+(view.showHidden?' on':''), ()=>setView('showHidden', !view.showHidden)));
   acts.appendChild(mkBtn('優先度順に並べる','tool'+(sortPri?' on':''), ()=>{ sortPri=!sortPri; render(); }));
   acts.appendChild(mkBtn('重要項目のみ','tool'+(filterHi?' on':''), ()=>{ filterHi=!filterHi; render(); }));
 
@@ -957,27 +1379,58 @@ function renderRoom(r){
   const corner = document.createElement('th');
   corner.className='prop'; corner.textContent='項目';
   hr.appendChild(corner);
-  r.cands.forEach(c=>{
+  const cs = shownCands(r);
+  cs.forEach(c=>{
     const th = document.createElement('th');
-    th.className = 'cand' + (c.adopted?' adopted':'');
+    th.className = 'cand' + (c.adopted?' adopted':'') + (c.hidden?' is-hidden':'');
     const nm = document.createElement('input');
-    nm.className='cand-name'; nm.value = c.name; nm.placeholder='メーカー / 品番';
+    nm.className='cand-name'; nm.value = c.name; nm.placeholder='メーカー';
     nm.readOnly = READONLY;
     nm.oninput = ()=>{ c.name = nm.value; save(); };
+    nm.onchange = ()=>render();                                 // 同じ名前になったら「n回目」を付け直す
+    /* 見積の回と日付。同じメーカーが2列以上あるときだけ「n回目」を出す */
+    const qr = document.createElement('div'); qr.className='cand-q';
+    const rd = roundOf(r,c);
+    if(rd){ const b = document.createElement('span'); b.className='round'; b.textContent = rd.n + '回目'; qr.appendChild(b); }
+    const qd = document.createElement('input'); qd.type='date'; qd.className='qdate'; qd.value = c.quotedAt||'';
+    qd.title = '見積の日付'; qd.readOnly = READONLY;
+    qd.onchange = ()=>{ c.quotedAt = qd.value; save(); render(); };
+    if(!READONLY || c.quotedAt) qr.appendChild(qd);
+    const oh = olderHidden(r,c);
+    if(oh){
+      const b = mkBtn(`過去の見積 ${oh}件`, 'older', ()=>setView('latestOnly', false));
+      b.title = '「最新の見積のみ」を外して、過去の回も表示する';
+      qr.appendChild(b);
+    }
+    if(c.hidden){ const b = document.createElement('span'); b.className='hid-tag'; b.textContent='非表示中'; qr.appendChild(b); }
     const sub = document.createElement('div'); sub.className='cand-sub';
     const ad = mkBtn(c.adopted?'採用':'採用にする','adopt'+(c.adopted?' on':''), ()=>{
       const was = c.adopted;
       r.cands.forEach(x=>x.adopted=false);
-      c.adopted = !was; save(); render();
+      c.adopted = !was;
+      if(c.adopted) c.hidden = false;                            // 採用したものは隠さない
+      save(); render();
     });
     const kill = mkBtn('削除','killcand', ()=>{
       if(!confirm(`「${c.name||'この候補'}」を削除しますか？`)) return;
       r.cands = r.cands.filter(x=>x!==c); save(); render();
     });
+    const next = mkBtn('＋ 次の見積','killcand nextq', ()=>{
+      /* 同じメーカーの新しい見積を、今の列をコピーして隣に作る（中身は直す前提） */
+      const d = {id:uid(), name:c.name, adopted:false, v:{...c.v}, q:[], quotedAt:today()};
+      const mf = priceField(r); if(mf) delete d.v[mf.id];         // 金額は新しい見積のものを入れる
+      const same = r.cands.filter(x=>norm(x.name)===norm(c.name));
+      const at = r.cands.indexOf(same[same.length-1]);
+      r.cands.splice(at+1, 0, d); save(); render();
+    });
+    next.title = '同じメーカーの新しい見積を、この列をコピーして追加';
+    const hide = mkBtn(c.hidden?'再表示':'非表示', 'killcand', ()=>{ c.hidden = !c.hidden; save(); render(); });
+    hide.title = c.hidden ? 'この候補をまた表示する' : 'この候補を表から隠す（消さない）。採用中の候補は隠せません';
+    if(c.adopted && !c.hidden) hide.disabled = true;
     if(READONLY){ ad.disabled = true; if(!c.adopted) ad.style.visibility='hidden'; }
     sub.appendChild(ad);
-    if(!READONLY) sub.appendChild(kill);
-    th.append(nm, sub);
+    if(!READONLY) sub.append(next, hide, kill);
+    th.append(nm, qr, sub);
     hr.appendChild(th);
   });
   if(!READONLY){
@@ -1029,9 +1482,9 @@ function renderRoom(r){
     }
     th.appendChild(lab);
     tr.appendChild(th);
-    r.cands.forEach(c=>{
+    cs.forEach(c=>{
       const td = document.createElement('td');
-      td.className='cand'+(c.adopted?' adopted':'');
+      td.className='cand'+(c.adopted?' adopted':'')+(c.hidden?' is-hidden':'');
       td.appendChild(editor(f,c,r));
       tr.appendChild(td);
     });
@@ -1040,6 +1493,7 @@ function renderRoom(r){
       tr.appendChild(pad);
     }
     tb.appendChild(tr);
+    if(f===priceField(r)) tb.appendChild(diffRow(r, cs));
   });
   t.appendChild(tb);
   sc.appendChild(t);
@@ -1073,6 +1527,115 @@ function renderRoom(r){
   hint.textContent = (READONLY ? '公開先なので閲覧のみです。編集は手元のリポジトリで index.html を開いて行い、data.json をコミットしてください。' : 'セルをタップすると直接書き込めます。「積水オリジナルの有無」は各ブランドにオリジナル仕様があるかどうかを入れる行です。「採用にする」を押した候補が総括タブと合計金額に反映されます。');
   wrap.appendChild(hint);
   return wrap;
+}
+
+/* ---- 同じ部屋の中での差額 ---- */
+function diffRow(r, cs){
+  const tr = document.createElement('tr'); tr.className='row-diff';
+  const th = document.createElement('th'); th.className='prop';
+  th.append('差額');
+  const bs = document.createElement('span'); bs.className='basesel';
+  [['adopted','採用比'],['min','最安比']].forEach(([v,l])=>{
+    bs.appendChild(mkBtn(l, diffBase===v?'on':'', ()=>{ diffBase=v; render(); }));
+  });
+  th.appendChild(bs);
+  tr.appendChild(th);
+  const base = baseline(r);
+  const bp = base ? priceOf(base,r) : 0;
+  const max = Math.max(0, ...cs.map(c=>priceOf(c,r)));
+  cs.forEach(c=>{
+    const td = document.createElement('td'); td.className='cand'+(c.adopted?' adopted':'')+(c.hidden?' is-hidden':'');
+    const d = document.createElement('div'); d.className='diff';
+    const p = priceOf(c,r);
+    if(!p || !base){ d.classList.add('none'); d.textContent='—'; }
+    else if(c===base){
+      d.classList.add('base');
+      d.textContent = diffBase==='adopted' && c.adopted ? '基準（採用）' : '基準（最安）';
+    }else{
+      const n = p - bp;
+      d.innerHTML = `<span class="${n>0?'up':n<0?'down':''}">${signed(n)}</span><span class="pct">${pct(n,bp)}</span>`;
+    }
+    if(p && max){
+      const bar = document.createElement('div'); bar.className='bar';
+      bar.innerHTML = `<i class="${c===base?'base':''}" style="width:${(p/max*100).toFixed(1)}%"></i>`;
+      d.appendChild(bar);
+    }
+    td.appendChild(d); tr.appendChild(td);
+  });
+  if(!READONLY){ const pad=document.createElement('td'); pad.className='addcand'; pad.style.borderRight='none'; tr.appendChild(pad); }
+  return tr;
+}
+
+/* ---- 見積の履歴ダイアログ ---- */
+const hdlg = document.getElementById('hist');
+document.getElementById('hist-close').onclick = ()=>hdlg.close();
+hdlg.addEventListener('close', ()=>render());
+function openHistory(r,c){
+  document.getElementById('hist-title').textContent = `${r.name}｜${candLabel(r,c)} の見積`;
+  const body = document.getElementById('hist-body');
+  body.innerHTML = '';
+  const q = quotes(c,r);
+  const t = document.createElement('table');
+  t.innerHTML = '<thead><tr><th>日付</th><th style="text-align:right">金額</th><th style="text-align:right">前回比</th><th>メモ</th>' + (READONLY?'':'<th></th>') + '</tr></thead>';
+  const tb = document.createElement('tbody');
+  if(!q.length){
+    tb.innerHTML = `<tr><td colspan="5" style="color:var(--muted)">まだ金額が入っていません</td></tr>`;
+  }
+  q.slice().reverse().forEach((e,ri)=>{
+    const i = q.length-1-ri;
+    const prev = q[i-1];
+    const tr = document.createElement('tr');
+    if(i===q.length-1) tr.className='cur';
+    const n = prev ? e.amount - prev.amount : 0;
+    tr.innerHTML = `<td>${esc(e.date||'以前')}</td><td class="n">${yen(e.amount)}</td>
+      <td class="n">${prev?`<span class="${n>0?'up':n<0?'down':''}">${signed(n)}</span>`:'—'}</td><td></td>`;
+    const nt = document.createElement('input'); nt.className='q-note'; nt.value = e.note||''; nt.placeholder = READONLY?'':'メモ';
+    nt.readOnly = READONLY;
+    const stored = (c.q||[])[i];
+    nt.oninput = ()=>{
+      if(!stored){ c.q = q.map(x=>({...x})); }                // 履歴がまだ無い候補
+      c.q[i].note = nt.value; save();
+    };
+    tr.children[3].appendChild(nt);
+    if(!READONLY){
+      const td = document.createElement('td');
+      td.appendChild(mkBtn('削除','killcand', ()=>{
+        if(!confirm(`${e.date||'以前'} の ${yen(e.amount)} を履歴から消しますか？`)) return;
+        c.q = q.filter((_,j)=>j!==i);
+        const mf = priceField(r);
+        const last = c.q[c.q.length-1];
+        c.v[mf.id] = last ? last.amount : 0;
+        if(c.q.length===1 && !c.q[0].note) c.q = [];            // 1件だけなら履歴としては持たない
+        save(); openHistory(r,c);
+      }));
+      tr.appendChild(td);
+    }
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+  body.appendChild(t);
+  if(q.length>=2){
+    const first = q[0].amount, last = q[q.length-1].amount;
+    const p = document.createElement('p'); p.className='hint'; p.style.marginTop='8px';
+    p.innerHTML = `最初の見積から <span class="${last-first>0?'up':'down'}">${signed(last-first)}</span>（${pct(last-first,first)}）`;
+    body.appendChild(p);
+  }
+  if(!READONLY){
+    const f = document.createElement('div'); f.className='addq';
+    const di = document.createElement('input'); di.type='date'; di.value=today();
+    const ai = document.createElement('input'); ai.className='amt'; ai.inputMode='numeric'; ai.placeholder='新しい金額';
+    const ni = document.createElement('input'); ni.className='note'; ni.placeholder='メモ（例：食洗機を深型に変更）';
+    const go = mkBtn('見積を追加','tool', ()=>{
+      const n = num(ai.value); if(!n){ ai.focus(); return; }
+      if(!c.q.length && q.length) c.q = q.map(x=>({...x}));
+      setPrice(c, r, n, {date:di.value||today(), note:ni.value.trim(), explicit:true});
+      save(); openHistory(r,c);
+    });
+    [ai,ni].forEach(x=>x.onkeydown = e=>{ if(e.key==='Enter') go.click(); });
+    f.append(di, ai, ni, go);
+    body.appendChild(f);
+  }
+  if(!hdlg.open) hdlg.showModal();
 }
 
 /* ---- cell editors ---- */
@@ -1116,24 +1679,61 @@ function editor(f,c,r){
     d.contentEditable=String(!READONLY); d.inputMode='numeric';
     d.textContent = num(val)?yen(num(val)):'';
     d.dataset.ph='¥';
+    d.dataset.k = f.id + ':' + c.id;
     d.onfocus = ()=>{ d.textContent = num(val)? String(num(val)) : ''; };
-    d.onblur = ()=>{ const n=num(d.textContent); c.v[f.id]=n; save(); d.className='money'+(n?'':' zero'); d.textContent = n?yen(n):''; refreshMeta(r); };
     d.onkeydown = e => { if(e.key==='Enter'){ e.preventDefault(); d.blur(); } };
-    return d;
+    if(f!==priceField(r)){
+      d.onblur = ()=>{ const n=num(d.textContent); c.v[f.id]=n; save(); d.className='money'+(n?'':' zero'); d.textContent = n?yen(n):''; };
+      return d;
+    }
+    /* 部屋の金額：書き換えると前の金額が履歴に残る */
+    d.onblur = ()=>{
+      const n = num(d.textContent);
+      if(setPrice(c, r, n)){ save(); setTimeout(rerender, 0); }
+      else { d.className='money'+(n?'':' zero'); d.textContent = n?yen(n):''; }
+    };
+    const box = document.createElement('div');
+    box.appendChild(d);
+    const q = quotes(c,r);
+    if(q.length>=2 || (!READONLY && num(val)) || (roundOf(r,c)||{}).prev || (listField(r) && num(get(c,listField(r))))){
+      const ln = document.createElement('div'); ln.className='delta';
+      if(q.length>=2){
+        const cur = q[q.length-1], prev = q[q.length-2], n = cur.amount - prev.amount;
+        const s = document.createElement('span');
+        s.innerHTML = `<span class="${n>0?'up':n<0?'down':''}">${n>0?'▲':n<0?'▼':''} ${signed(n)}</span> 前回 ${mdate(prev.date)} ${yen(prev.amount)}`;
+        ln.appendChild(s);
+      }
+      const rd = roundOf(r,c);
+      const pp = rd && rd.prev ? priceOf(rd.prev,r) : 0;
+      if(pp && num(val)){
+        const n = num(val) - pp;
+        const s = document.createElement('span');
+        s.innerHTML = `${rd.n-1}回目から <span class="${n>0?'up':n<0?'down':''}">${signed(n)}</span>`;
+        ln.appendChild(s);
+      }
+      const lf = listField(r);
+      const lp = lf && lf!==f ? num(get(c,lf)) : 0;
+      if(lp && num(val)){
+        const n = num(val) - lp;
+        const s = document.createElement('span');
+        s.innerHTML = `定価から <span class="${n>0?'up':n<0?'down':''}">${signed(n)}</span>（${pct(n,lp)}）`;
+        ln.appendChild(s);
+      }
+      const hb = mkBtn(q.length>=2 ? `履歴 ${q.length}` : '見積を更新', 'hist-btn', ()=>openHistory(r,c));
+      hb.title = '見積の履歴と、新しい見積の追加';
+      ln.appendChild(hb);
+      box.appendChild(ln);
+    }
+    return box;
   }
   const d = document.createElement('div');
   d.className='cell'; d.contentEditable=String(!READONLY);
+  d.dataset.k = f.id + ':' + c.id;
   d.dataset.ph = f.ph || '';
   d.textContent = val||'';
   d.oninput = ()=>{ c.v[f.id] = d.textContent; save(); };
   if(f.type==='text') d.onkeydown = e => { if(e.key==='Enter'){ e.preventDefault(); d.blur(); } };
   return d;
-}
-function refreshMeta(r){
-  const el = document.querySelector('.roommeta'); if(!el) return;
-  const a = r.cands.find(c=>c.adopted);
-  el.innerHTML = a ? `採用：<b>${esc(a.name)}</b>　${roomTotal(r)?yen(roomTotal(r)):'金額未入力'}`
-                   : `候補 ${r.cands.length} 件　<span style="color:var(--muted)">まだ採用を決めていません</span>`;
 }
 
 /* ---- summary ---- */
@@ -1157,7 +1757,7 @@ function renderSummary(){
     t.innerHTML = `<span>${esc(r.name)}</span><span class="pri-tag${(r.pri||'中')==='高'?' hi':''}">優先度 ${r.pri||'中'}</span>`;
     const pick = document.createElement('p');
     pick.className = 'sum-pick'+(a?'':' none');
-    pick.textContent = a ? (a.name||'（名称未入力）') : '未決定';
+    pick.textContent = a ? candLabel(r,a) : '未決定';
     c.append(t, pick);
     if(a){
       const pr = document.createElement('p'); pr.className='sum-price';
@@ -1181,29 +1781,49 @@ function renderSummary(){
 
   const sum = state.rooms.reduce((s,r)=>s+roomTotal(r),0);
   const tot = document.createElement('div'); tot.className='total';
-  tot.innerHTML = `<span class="lbl">採用分の合計</span><span class="amt">${yen(sum)}</span>
-    <span class="side">未決定の部屋は含みません</span>`;
+  const listSum = state.rooms.reduce((t,r)=>{ const a=r.cands.find(c=>c.adopted), lf=listField(r); return t + (a&&lf ? num(get(a,lf)) : 0); },0);
+  tot.innerHTML = `<span class="lbl">採用分の合計（積水）</span><span class="amt">${yen(sum)}</span>
+    ${listSum?`<span class="lbl">定価の合計</span><span class="amt" style="font-size:22px;opacity:.8">${yen(listSum)}</span>`:''}
+    <span class="side">未決定の部屋は含みません${listSum?'・定価は入っている部屋だけ':''}</span>`;
   wrap.appendChild(tot);
+
+  const fv = state.dv.find(v=>v.final) || state.dv[state.dv.length-1];
+  if(fv){
+    const dd = dedSum('確定', fv);
+    const dt = document.createElement('div'); dt.className='total'; dt.style.cssText='background:var(--ai);margin-top:10px;cursor:pointer';
+    dt.innerHTML = `<span class="lbl">減額 ${esc(fv.name||'')}${fv.final?'（最終）':'（最新・未確定）'}</span>
+      ${fv.total?`<span class="lbl">見積</span><span class="amt" style="font-size:22px">${yen(fv.total)}</span>`:''}
+      <span class="lbl">減額</span><span class="amt" style="font-size:22px">${dedYen(dd)}</span>
+      ${fv.total?`<span class="lbl">減額後</span><span class="amt" style="font-size:24px">${yen(fv.total-dd)}</span>`:''}
+      ${fv.total&&refundSum(fv)?`<span class="lbl">もらえるお金</span><span class="amt" style="font-size:22px">−${yen(refundSum(fv))}</span><span class="lbl">実質負担</span><span class="amt">${yen(fv.total-dd-refundSum(fv))}</span>`:''}
+      <span class="side">減額タブを開く →</span>`;
+    dt.onclick = ()=>{ activeVer = fv.id; active='ded'; render(); };
+    wrap.appendChild(dt);
+  }
 
   /* ranking per room */
   const rk = document.createElement('div'); rk.className='rank';
   const rh = document.createElement('h3'); rh.textContent='候補の一覧（評価順）';
   rk.appendChild(rh);
   const t = document.createElement('table');
-  t.innerHTML = '<thead><tr><th>部屋</th><th>候補</th><th style="text-align:right">評価</th><th style="text-align:right">金額</th></tr></thead>';
+  t.innerHTML = '<thead><tr><th>部屋</th><th>候補</th><th style="text-align:right">評価</th><th style="text-align:right">金額</th><th style="text-align:right">前回比</th><th style="text-align:right">採用との差</th></tr></thead>';
   const tb = document.createElement('tbody');
   state.rooms.forEach(r=>{
     const rf = r.fields.find(f=>f.type==='rating');
     const mf = r.fields.find(f=>f.type==='money');
-    const rows = r.cands.slice().sort((a,b)=>(parseInt(get(b,rf)||0,10))-(parseInt(get(a,rf)||0,10)));
+    const rows = r.cands.filter(c=>!c.hidden).sort((a,b)=>(parseInt(get(b,rf)||0,10))-(parseInt(get(a,rf)||0,10)));
+    const ad = r.cands.find(x=>x.adopted);
+    const ap = ad ? priceOf(ad,r) : 0;
     rows.forEach((c,i)=>{
       const tr = document.createElement('tr');
       const stars = rf ? parseInt(get(c,rf)||0,10) : 0;
       const price = mf ? num(get(c,mf)) : 0;
       tr.innerHTML = `<td style="color:var(--muted)">${i===0?esc(r.name):''}</td>
-        <td>${c.adopted?'● ':''}${esc(c.name||'—')}</td>
+        <td>${c.adopted?'● ':''}${esc(c.name?candLabel(r,c):'—')}</td>
         <td class="n" style="color:var(--amber)">${stars?'★'.repeat(stars):'—'}</td>
-        <td class="n">${price?yen(price):'—'}</td>`;
+        <td class="n">${price?yen(price):'—'}</td>
+        <td class="n">${(()=>{ const q=quotes(c,r); if(q.length<2) return '—'; const n=q[q.length-1].amount-q[q.length-2].amount; return `<span class="${n>0?'up':n<0?'down':''}">${signed(n)}</span>`; })()}</td>
+        <td class="n">${!price||!ap?'—':c===ad?'<span style="color:var(--ai)">採用</span>':`<span class="${price-ap>0?'up':price-ap<0?'down':''}">${signed(price-ap)}</span>`}</td>`;
       if(i===0) tr.style.borderTop = '1px solid var(--line2)';
       tb.appendChild(tr);
     });
@@ -1211,6 +1831,270 @@ function renderSummary(){
   t.appendChild(tb);
   rk.appendChild(t);
   wrap.appendChild(rk);
+  return wrap;
+}
+
+/* ---- 減額項目 ---- */
+const dedAmt = d => (d.before||0) - (d.after||0);
+/* 減額は − 、増額（マイナスの減額）は ＋ で出す */
+const dedYen = n => n>0 ? '−'+yen(n) : n<0 ? '+'+yen(-n) : '¥0';
+const dedSum = (st, v) => ((v||curVer()||{}).items||[]).filter(d=>d.status===st).reduce((s,d)=>s+dedAmt(d),0);
+/* 減額の版。開いている版は 最終 → 最新 の順に決まる */
+let activeVer = null;
+function curVer(){
+  const vs = state.dv||[];
+  return vs.find(v=>v.id===activeVer) || vs.find(v=>v.final) || vs[vs.length-1] || null;
+}
+function newVersion(from){
+  const n = state.dv.length + 1;
+  const v = {id:uid(), name:`第${n}版`, date:today(), final:false, total:from?from.total:0, note:'',
+    items: from ? from.items.map(d=>({...d, id:uid()})) : [],
+    refunds: from ? (from.refunds||[]).map(x=>({...x, id:uid()})) : []};
+  state.dv.push(v); activeVer = v.id;
+  return v;
+}
+/* 見積から貼り付けた行の、いちばん後ろの金額らしい数字（変更前の金額の候補） */
+function priceInLine(text){
+  const m = String(text).match(/[¥￥]?\s*-?\d{1,3}(?:,\d{3})+|[¥￥]\s*-?\d{3,}|\d{4,}/g);
+  if(!m) return 0;
+  return Math.abs(num(m[m.length-1]));
+}
+function renderDeductions(){
+  const wrap = document.createElement('div'); wrap.className='room';
+  const head = document.createElement('div'); head.className='roomhead';
+  const h = document.createElement('h2'); h.className='roomname'; h.textContent='減額項目';
+  head.appendChild(h);
+  wrap.appendChild(head);
+
+  if(!state.dv.length){
+    const p = document.createElement('p'); p.className='hint';
+    p.textContent = READONLY ? 'まだ減額の版がありません。' : '減額は版ごとに管理します。まず最初の版を作ってください。';
+    wrap.appendChild(p);
+    if(!READONLY) wrap.appendChild(mkBtn('＋ 第1版を作る','tool addrow', ()=>{ newVersion(null); save(); render(); }));
+    return wrap;
+  }
+  const ver = curVer();
+  const list = ver.items;
+  activeVer = ver.id;
+
+  /* 版の切り替え */
+  const vbar = document.createElement('div'); vbar.className='vbar';
+  state.dv.forEach(v=>{
+    const b = mkBtn('', 'vchip'+(v===ver?' on':''), ()=>{ activeVer = v.id; render(); });
+    b.innerHTML = `${esc(v.name||'（無題）')}<small>${esc(v.date?mdate(v.date):'')}</small>${v.final?'<em>最終</em>':''}`;
+    vbar.appendChild(b);
+  });
+  if(!READONLY){
+    vbar.appendChild(mkBtn('＋ この版をコピーして次の版へ','tool', ()=>{ newVersion(ver); save(); render(); }));
+    vbar.appendChild(mkBtn('＋ 空の版','tool', ()=>{ newVersion(null); save(); render(); }));
+  }
+  wrap.appendChild(vbar);
+
+  /* 版の情報：名前・日付・見積総額 */
+  const vi = document.createElement('div'); vi.className='vinfo';
+  const lab = (t, el) => { const l = document.createElement('label'); l.append(t, el); return l; };
+  const vn = document.createElement('input'); vn.value = ver.name||''; vn.readOnly = READONLY; vn.dataset.k='vname:'+ver.id;
+  vn.oninput = ()=>{ ver.name = vn.value; save(); };
+  vn.onblur = ()=>setTimeout(rerender,0);
+  const vd = document.createElement('input'); vd.type='date'; vd.value = ver.date||''; vd.readOnly = READONLY;
+  vd.onchange = ()=>{ ver.date = vd.value; save(); render(); };
+  const vt = document.createElement('input'); vt.className='vtotal'; vt.inputMode='numeric'; vt.readOnly = READONLY;
+  vt.placeholder='見積書の合計'; vt.dataset.k='vtotal:'+ver.id;
+  vt.value = ver.total ? yen(ver.total) : '';
+  vt.onfocus = ()=>{ vt.value = ver.total ? String(ver.total) : ''; };
+  vt.onblur = ()=>{ ver.total = Math.abs(num(vt.value)); save(); setTimeout(rerender,0); };
+  vt.onkeydown = e => { if(e.key==='Enter') vt.blur(); };
+  const vm = document.createElement('input'); vm.className='vnote'; vm.value = ver.note||''; vm.readOnly = READONLY;
+  vm.placeholder = READONLY ? '' : '見積番号・打合せ日など'; vm.dataset.k='vnote:'+ver.id;
+  vm.oninput = ()=>{ ver.note = vm.value; save(); };
+  vi.append(lab('版', vn), lab('日付', vd), lab('この版の見積総額', vt), lab('メモ', vm));
+  if(!READONLY){
+    const acts = document.createElement('span'); acts.className='vacts';
+    acts.appendChild(mkBtn(ver.final?'最終版（解除）':'最終版にする', 'tool'+(ver.final?' on':''), ()=>{
+      const was = ver.final;
+      state.dv.forEach(v=>v.final=false);
+      ver.final = !was; save(); render();
+    }));
+    acts.appendChild(mkBtn('この版を削除','tool', ()=>{
+      if(!confirm(`「${ver.name}」を削除しますか？（${list.length}件の減額項目も消えます）`)) return;
+      state.dv = state.dv.filter(v=>v!==ver); activeVer = null; save(); render();
+    }));
+    vi.appendChild(acts);
+  }
+  wrap.appendChild(vi);
+
+  const sc = document.createElement('div'); sc.className='scroller';
+  const t = document.createElement('table'); t.className='dtable';
+  t.innerHTML = '<thead><tr><th>見積の行（コピー）</th><th>対象</th><th>変更前</th><th>変更後</th><th>減額</th><th>なくなるもの</th><th>状態</th><th>メモ</th>' + (READONLY?'':'<th></th>') + '</tr></thead>';
+  const tb = document.createElement('tbody');
+  const dl = document.createElement('datalist'); dl.id='ded-rooms';
+  ['全体', ...state.rooms.map(r=>r.name)].forEach(n=>{ const o=document.createElement('option'); o.value=n; dl.appendChild(o); });
+  wrap.appendChild(dl);
+
+  const textCell = (d, key, ph, long, onPaste) => {
+    const c = document.createElement('div'); c.className='cell';
+    c.contentEditable = String(!READONLY); c.dataset.ph = READONLY?'':ph; c.dataset.k = key+':'+d.id;
+    c.textContent = d[key]||'';
+    c.oninput = ()=>{ d[key] = c.textContent; save(); };
+    /* PDF や Excel から貼っても書式は持ち込まず、文字だけにする */
+    c.onpaste = e => {
+      const txt = (e.clipboardData||window.clipboardData)?.getData('text/plain');
+      if(txt==null) return;
+      e.preventDefault();
+      document.execCommand('insertText', false, long ? txt.replace(/\t+/g,'  ') : txt.replace(/\s*\n\s*/g,' '));
+      if(onPaste) onPaste(c.textContent);
+    };
+    if(!long) c.onkeydown = e => { if(e.key==='Enter'){ e.preventDefault(); c.blur(); } };
+    return c;
+  };
+  const moneyCell = (d, key) => {
+    const m = document.createElement('div');
+    m.className = 'money' + (d[key]?'':' zero'); m.contentEditable=String(!READONLY); m.inputMode='numeric';
+    m.dataset.ph='¥'; m.dataset.k=key+':'+d.id;
+    m.textContent = d[key] ? yen(d[key]) : '';
+    m.onfocus = ()=>{ m.textContent = d[key] ? String(d[key]) : ''; };
+    m.onblur = ()=>{ const n = Math.abs(num(m.textContent)); if(n!==(d[key]||0)){ d[key] = n; save(); } setTimeout(rerender,0); };
+    m.onkeydown = e => { if(e.key==='Enter'){ e.preventDefault(); m.blur(); } };
+    return m;
+  };
+  const td = (cls, child) => { const x=document.createElement('td'); x.className=cls; if(child) x.appendChild(child); return x; };
+
+  if(!list.length){
+    tb.innerHTML = `<tr><td colspan="9" style="padding:18px 12px;color:var(--muted)">まだ減額項目がありません。${READONLY?'':'下の「＋ 減額項目を追加」から、見積の行を貼り付けてください。'}</td></tr>`;
+  }
+  list.forEach(d=>{
+    const tr = document.createElement('tr');
+    tr.className = d.status==='確定' ? 'st-done' : d.status==='見送り' ? 'st-skip' : '';
+    tr.appendChild(td('c-line', textCell(d,'line','見積の行をそのまま貼り付け', true, txt=>{
+      if(!d.before){ const n = priceInLine(txt); if(n){ d.before = n; save(); setTimeout(rerender,0); } }   // 金額が入っていれば変更前に
+    })));
+
+    const ri = document.createElement('input'); ri.className='droom'; ri.value=d.room||''; ri.placeholder=READONLY?'':'部屋 / 全体';
+    ri.setAttribute('list','ded-rooms'); ri.readOnly=READONLY; ri.dataset.k='room:'+d.id;
+    ri.oninput = ()=>{ d.room = ri.value.trim(); save(); };
+    tr.appendChild(td('c-room', ri));
+
+    tr.appendChild(td('c-amt', moneyCell(d,'before')));
+    tr.appendChild(td('c-amt', moneyCell(d,'after')));
+    const a = dedAmt(d);
+    const ac = document.createElement('div'); ac.className='diff';
+    ac.innerHTML = !d.before && !d.after ? '<span style="color:#BDC3BC">—</span>'
+      : `<span class="${a>0?'down':a<0?'up':''}" style="font-size:15px;font-weight:600">${a>0?'−'+yen(a):a<0?'+'+yen(-a):'±¥0'}</span>`
+        + (d.before && a ? `<span class="pct">${pct(-a,d.before)}</span>` : '');
+    tr.appendChild(td('c-amt', ac));
+
+    tr.appendChild(td('c-long', textCell(d,'removed','何がなくなるか（例：深型→浅型で大鍋が入らない）', true)));
+    const seg = document.createElement('div'); seg.className='seg';
+    DED_STATUS.forEach(v=>{
+      const b = mkBtn(v, d.status===v?'on':'', ()=>{ d.status=v; save(); render(); });
+      b.dataset.v = v; b.disabled = READONLY;
+      seg.appendChild(b);
+    });
+    tr.appendChild(td('c-st', seg));
+    tr.appendChild(td('c-long', textCell(d,'note','見積番号・ページなど', true)));
+    if(!READONLY){
+      tr.appendChild(td('c-del', mkBtn('削除','killcand', ()=>{
+        const label = (d.line||'').split('\n')[0].slice(0,30) || 'この項目';
+        if(!confirm(`「${label}」を削除しますか？`)) return;
+        ver.items = list.filter(x=>x!==d); save(); render();
+      })));
+    }
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+  sc.appendChild(t);
+  wrap.appendChild(sc);
+
+  if(!READONLY){
+    const add = mkBtn('＋ 減額項目を追加','tool addrow', ()=>{
+      const d = {id:uid(), line:'', room:'', before:0, after:0, removed:'', status:'検討中', note:''};
+      list.push(d); save(); render();
+      const el = document.querySelector(`[data-k="line:${d.id}"]`); if(el) el.focus();
+    });
+    wrap.appendChild(add);
+  }
+
+  /* 後からもらえるお金（補助金・紹介料など）。見積・減額とは別に持つ */
+  if(!ver.refunds) ver.refunds = [];
+  const rh = document.createElement('h3'); rh.className='subhead'; rh.textContent='後からもらえるお金';
+  wrap.appendChild(rh);
+  const rsc = document.createElement('div'); rsc.className='scroller';
+  const rt = document.createElement('table'); rt.className='dtable';
+  rt.innerHTML = '<thead><tr><th>項目</th><th>金額</th><th>状態</th><th>メモ</th>' + (READONLY?'':'<th></th>') + '</tr></thead>';
+  const rb = document.createElement('tbody');
+  if(!ver.refunds.length) rb.innerHTML = `<tr><td colspan="5" style="padding:14px 12px;color:var(--muted)">補助金・紹介料など、後から戻ってくるお金はここに入れます。</td></tr>`;
+  ver.refunds.forEach(x=>{
+    const tr = document.createElement('tr');
+    tr.className = x.status==='受領済み' ? 'st-done' : '';
+    tr.appendChild(td('c-name', textCell(x,'name','例：ゼロエミ住宅補助金')));
+    tr.appendChild(td('c-amt', moneyCell(x,'amount')));
+    const seg = document.createElement('div'); seg.className='seg';
+    REFUND_STATUS.forEach(v=>{
+      const b = mkBtn(v, x.status===v?'on':'', ()=>{ x.status=v; save(); render(); });
+      b.dataset.v = v==='見込み' ? '検討中' : '確定'; b.disabled = READONLY;
+      seg.appendChild(b);
+    });
+    tr.appendChild(td('c-st', seg));
+    tr.appendChild(td('c-long', textCell(x,'note','申請時期・条件など', true)));
+    if(!READONLY) tr.appendChild(td('c-del', mkBtn('削除','killcand', ()=>{
+      if(!confirm(`「${x.name||'この項目'}」を削除しますか？`)) return;
+      ver.refunds = ver.refunds.filter(y=>y!==x); save(); render();
+    })));
+    rb.appendChild(tr);
+  });
+  rt.appendChild(rb); rsc.appendChild(rt); wrap.appendChild(rsc);
+  if(!READONLY) wrap.appendChild(mkBtn('＋ もらえるお金を追加','tool addrow', ()=>{
+    const x = {id:uid(), name:'', amount:0, status:'見込み', note:''};
+    ver.refunds.push(x); save(); render();
+    const el = document.querySelector(`[data-k="name:${x.id}"]`); if(el) el.focus();
+  }));
+
+  const tot = document.createElement('div'); tot.className='total';
+  const dd = dedSum('確定', ver), dm = dedSum('検討中', ver);
+  const rf = refundSum(ver), rfSure = refundSum(ver, ['確定','受領済み']);
+  const after = ver.total - dd;
+  tot.innerHTML = `<span class="lbl">${esc(ver.name)} の見積</span><span class="amt" style="font-size:22px">${ver.total?yen(ver.total):'—'}</span>
+    <span class="lbl">確定した減額</span><span class="amt" style="font-size:22px">${dedYen(dd)}</span>
+    <span class="lbl">減額後</span><span class="amt" style="font-size:24px">${ver.total?yen(after):'—'}</span>
+    ${rf?`<span class="lbl">もらえるお金</span><span class="amt" style="font-size:22px">−${yen(rf)}</span>
+    <span class="lbl">実質負担</span><span class="amt">${ver.total?yen(after-rf):'—'}</span>`:''}
+    <span class="side">検討中の減額も全部採ると ${dedYen(dd+dm)}${ver.total?`（減額後 ${yen(ver.total-dd-dm)}${rf?`・実質 ${yen(ver.total-dd-dm-rf)}`:''}）`:''}・見送りは含みません${rf&&rf!==rfSure?`・もらえるお金は見込み込み（確定分 ${yen(rfSure)}）`:''}</span>`;
+  wrap.appendChild(tot);
+
+  /* 版どうしの比較 */
+  const vc = document.createElement('div'); vc.className='rank';
+  vc.innerHTML = '<h3>版の比較</h3>';
+  const ct = document.createElement('table');
+  ct.innerHTML = '<thead><tr><th>版</th><th>日付</th><th style="text-align:right">見積総額</th><th style="text-align:right">前の版から</th><th style="text-align:right">確定した減額</th><th style="text-align:right">減額後</th><th style="text-align:right">もらえるお金</th><th style="text-align:right">実質負担</th><th style="text-align:right">検討中も全部採ると<br><small>減額 / 実質負担</small></th><th style="text-align:right">確定 / 件数</th></tr></thead>';
+  const cb = document.createElement('tbody');
+  state.dv.forEach((v,i)=>{
+    const prev = state.dv[i-1];
+    const vd = dedSum('確定', v);
+    const dt = prev && v.total && prev.total ? v.total - prev.total : null;
+    const tr = document.createElement('tr');
+    if(v===ver) tr.style.background = '#F4F8FB';
+    tr.style.cursor = 'pointer';
+    tr.onclick = ()=>{ activeVer = v.id; render(); };
+    tr.innerHTML = `<td>${v.final?'● ':''}${esc(v.name||'（無題）')}${v.final?' <span class="pri-tag hi">最終</span>':''}</td>
+      <td>${esc(v.date||'—')}</td>
+      <td class="n">${v.total?yen(v.total):'—'}</td>
+      <td class="n">${dt===null?'—':`<span class="${dt>0?'up':dt<0?'down':''}">${signed(dt)}</span>`}</td>
+      <td class="n">${dedYen(vd)}</td>
+      <td class="n">${v.total?yen(v.total-vd):'—'}</td>
+      <td class="n">${refundSum(v)?'−'+yen(refundSum(v)):'—'}</td>
+      <td class="n"><b>${v.total?yen(v.total-vd-refundSum(v)):'—'}</b></td>
+      <td class="n">${(()=>{ const all = vd + dedSum('検討中', v); return dedYen(all) + (v.total ? `<br><small>${yen(v.total-all-refundSum(v))}</small>` : ''); })()}</td>
+      <td class="n">${v.items.filter(d=>d.status==='確定').length} / ${v.items.length}</td>`;
+    cb.appendChild(tr);
+  });
+  ct.appendChild(cb);
+  vc.appendChild(ct);
+  wrap.appendChild(vc);
+
+  const hint = document.createElement('p'); hint.className='hint';
+  hint.textContent = READONLY ? '公開先なので閲覧のみです。'
+    : '見積の行をそのまま貼り付けると、行の中の金額を「変更前」に入れます（空のときだけ）。減額 ＝ 変更前 − 変更後。項目ごとなくすなら変更後は空のまま。「確定」にしたものだけが確定額に入ります。新しい見積が来たら「この版をコピーして次の版へ」で版を分け、決まった版を「最終版にする」。';
+  wrap.appendChild(hint);
   return wrap;
 }
 
@@ -1243,9 +2127,20 @@ function downloadJson(){
   if(unsaved){ handoff = true; renderDirty(); }
   return json;
 }
+function downloadDed(){
+  const json = dedText();
+  const blob = new Blob([json], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = DED_PATH.split('/').pop() || 'deductions.json';
+  a.click();
+  if(dedPending){ handoff = true; renderDirty(); }
+  return json;
+}
 document.getElementById('btn-export').onclick = ()=>{
   const json = downloadJson();
-  document.getElementById('io-msg').textContent = 'ダウンロードしました。リポジトリの ' + DATA_PATH + ' に置き換えてコミットしてください。';
+  setTimeout(downloadDed, 300);                         // 2つ同時だとブラウザに止められることがある
+  document.getElementById('io-msg').textContent = 'ダウンロードしました。リポジトリの ' + DATA_PATH + ' と ' + DED_PATH + ' を置き換えてコミットしてください。';
   document.getElementById('io-text').value = json;
   document.getElementById('io-ok').style.display='none';
   dlg.showModal();
@@ -1254,8 +2149,12 @@ document.getElementById('grant-btn').onclick = grantAndLoad;
 document.getElementById('io-ok').onclick = ()=>{
   try{
     const o = JSON.parse(document.getElementById('io-text').value);
+    if(!o.rooms && Array.isArray(o.versions)){                // deductions.json を貼ったとき
+      state.dv = deserializeVersions(o.versions); activeVer = null; active = 'ded';
+      save(); render(); dlg.close(); flash('減額を読み込みました'); return;
+    }
     if(!o.rooms) throw new Error('rooms がありません');
-    state = migrate(deserialize(o)); active = 0; save(); render(); dlg.close();
+    state = keepDv(migrate(deserialize(o)), o); active = 0; save(); render(); dlg.close();
     flash('読み込みました');
   }catch(e){
     document.getElementById('io-msg').textContent = '読み込めませんでした：' + e.message + '　JSON全体を貼り付けているか確認してください。';
@@ -1269,58 +2168,89 @@ document.getElementById('btn-reset').onclick = ()=>{
 };
 
 window.addEventListener('beforeunload', e=>{
+  /* 書き込み待ちの編集があれば、閉じる前に送っておく */
+  if(sink && saveTimer){
+    if(sink.kind==='server'){
+      clearTimeout(saveTimer); saveTimer = null;
+      Local.set(fileText(serialize()));
+      changedParts().forEach(p=>writeServer(p.path(), partText(p), true).catch(()=>{}));
+    }else persist();                                    // フォルダ：書き込みが間に合うように投げておく
+    return;
+  }
   if(unsaved > 0){ e.preventDefault(); e.returnValue = ''; }
 });
 
+/* 上部のお知らせ（file:// で開いた・下書きが残っている） */
+function notice(html, buttons){
+  const el = document.getElementById('notice');
+  if(!html){ el.hidden = true; return; }
+  el.hidden = false; el.innerHTML = '';
+  const m = document.createElement('span'); m.innerHTML = html; el.appendChild(m);
+  (buttons||[]).forEach(([t,fn,main])=>el.appendChild(mkBtn(t, 'tool'+(main?' grant-btn':''), fn)));
+}
+const withDv = (st, raw) => { if(raw) st.dv = deserializeVersions(raw.versions); return st; };
+/* data.json だけを読み直したときは、減額はいま開いているものを残す */
+const keepDv = (st, raw) => { if(!('deductionVersions' in raw) && !('deductions' in raw)) st.dv = state.dv; return st; };
+
 /* boot */
 (async ()=>{
+  [repoRaw, dedRaw] = await Promise.all([fetchRepo(), fetchDed()]);
   if(READONLY){
     document.getElementById('btn-reset').hidden = true;
     document.body.classList.add('ro');
-    repoRaw = await fetchRepo();
     source = repoRaw ? 'repo' : 'seed';
-    state  = migrate(repoRaw ? deserialize(repoRaw) : seed());
+    state  = withDv(migrate(repoRaw ? deserialize(repoRaw) : seed()), dedRaw);
     applyHash();
     renderFileBar(); render();
     return;
   }
-  repoRaw = await fetchRepo();
-  const localRaw = Local.get();
-  let fileRaw = null;
+  const done = () => { applyHash(); renderFileBar(); renderDirty(); render(); };
 
+  /* serve.py */
+  if(repoRaw && await probeServer()){ await openFiles(repoRaw, dedRaw, SERVER_SINK); return done(); }
+
+  /* 前回選んだフォルダ */
   if(FS_OK){
-    const h = await IDB.get('handle');
-    if(h){
-      fileHandle = h;
-      if(await perm(h) === 'granted'){ try{ fileRaw = await readHandle(h); }catch(e){} }
-      else needsGrant = true;          // クリックが要る（ブラウザの仕様）
+    const d = await IDB.get('dir');
+    if(d){
+      dirHandle = d;
+      if(await perm(d) === 'granted'){
+        try{ const [a, b] = await readFolder(d); if(a){ await openFiles(a, b, DIR_SINK); return done(); } }catch(e){}
+      }else needsGrant = true;          // クリックが要る（ブラウザの仕様）
     }
   }
-  if(!localRaw && !fileRaw && !repoRaw){
-    try{ if(window.storage){ const r = await window.storage.get(KEY); if(r&&r.value) var wsRaw = JSON.parse(r.value); } }catch(e){}
-  }
 
-  /* 一番新しい savedAt を採用。同着なら ファイル > リポジトリ > 下書き */
+  /* どちらも無い：リポジトリ（ローカルサーバー）とブラウザ内の下書きのうち新しい方 */
+  const localRaw = Local.get();
+  let wsRaw = null;
+  if(!localRaw && !repoRaw){
+    try{ if(window.storage){ const r = await window.storage.get(KEY); if(r&&r.value) wsRaw = JSON.parse(r.value); } }catch(e){}
+  }
   const opts = [
-    fileRaw  && {src:'file',  o:fileRaw},
     repoRaw  && {src:'repo',  o:repoRaw},
     localRaw && {src:'local', o:localRaw},
-    (typeof wsRaw!=='undefined' && wsRaw) && {src:'local', o:wsRaw}
+    wsRaw    && {src:'local', o:wsRaw}
   ].filter(Boolean);
   opts.sort((a,b)=>String(b.o.savedAt||'').localeCompare(String(a.o.savedAt||'')));
-
   if(opts.length){
     source = opts[0].src;
     state  = migrate(deserialize(opts[0].o) || seed());
+    if(source!=='local') withDv(state, dedRaw);         // 下書きなら減額も下書きのものを使う
   }else{
     source = 'seed';
-    state  = migrate(seed());
+    state  = withDv(migrate(seed()), dedRaw);
   }
-  if(source==='local' && !fileHandle){ unsaved = 1; }   // 前回の下書きも「未反映」として扱う
-  applyHash();                                          // #部屋名 で開かれていればそこを出す
-  renderFileBar();
-  renderDirty();
-  render();
+  lastBody.ded = bodyOf(dedObj(dedRaw ? withDv({}, dedRaw) : {dv:[]}, ''));
+  dedPending = bodyOf(dedObj(state,'')) !== lastBody.ded;
+  if(source==='local'){ unsaved = 1; }                  // 前回の下書きも「未反映」として扱う
+
+  if(!needsGrant && typeof location!=='undefined' && location.protocol==='file:'){
+    notice(`index.html を直接開くと、ブラウザの制限で <b>${esc(baseName(DATA_PATH))}</b> を自動では読み込めません。
+      いつも自動で読み込むには、Finder で <b>equipment/open.command</b> をダブルクリックして開いてください。`
+      + (FS_OK ? `<br>このまま使うなら、<b>equipment</b> フォルダを一度選んでください（次からは「ファイルを開く」を1回押すだけ）。` : ''),
+      FS_OK ? [['equipment フォルダを選ぶ', pickFolder, true]] : []);
+  }
+  done();
   if(source==='local' && repoRaw) flash('ブラウザ内の下書きの方が新しいので、そちらを表示しています');
 })();
 </script>

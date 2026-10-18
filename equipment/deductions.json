@@ -1,0 +1,571 @@
+{
+  "schema": 1,
+  "savedAt": "2026-10-18T03:52:25.305Z",
+  "versions": [
+    {
+      "name": "第1版",
+      "date": "2026-10-18",
+      "estimateTotal": 60014058,
+      "confirmed": 612000,
+      "afterDeduction": 59402058,
+      "refunds": 2050000,
+      "netCost": 57352058,
+      "note": "税抜",
+      "items": [
+        {
+          "line": "外壁石貼り",
+          "room": "全体",
+          "before": 600000,
+          "after": 0,
+          "amount": 600000,
+          "status": "確定",
+          "note": "減額 60万"
+        },
+        {
+          "line": "SP建具(2階書斎)",
+          "room": "2階書斎",
+          "before": 12000,
+          "after": 0,
+          "amount": 12000,
+          "status": "確定"
+        },
+        {
+          "line": "TS建具(ガラス戸)",
+          "room": "全体",
+          "before": 13700,
+          "after": 0,
+          "amount": 13700,
+          "status": "検討中"
+        },
+        {
+          "line": "片開 A1.0［ESⅠ］[天井高～2500]：1か所／単価48,500円",
+          "room": "全体",
+          "before": 11700,
+          "after": 0,
+          "amount": 11700,
+          "status": "検討中"
+        },
+        {
+          "line": "片引込 M1.0［ESⅠ］・上吊：2か所／単価68,900円",
+          "room": "全体",
+          "before": 0,
+          "after": 299600,
+          "amount": -299600,
+          "status": "検討中",
+          "note": "増額"
+        },
+        {
+          "line": "片引込 M1.0［ESⅠ］・上吊［天井高～2500］：7か所／単価80,900円",
+          "room": "全体",
+          "before": 404500,
+          "after": 0,
+          "amount": 404500,
+          "status": "検討中"
+        },
+        {
+          "line": "付け框",
+          "room": "全体",
+          "before": 36720,
+          "after": 0,
+          "amount": 36720,
+          "status": "検討中"
+        },
+        {
+          "line": "自動シャッタ",
+          "room": "全体",
+          "before": 67600,
+          "after": 0,
+          "amount": 67600,
+          "status": "検討中"
+        },
+        {
+          "line": "書斎カウンター",
+          "room": "2階書斎",
+          "before": 71000,
+          "after": 0,
+          "amount": 71000,
+          "status": "検討中"
+        },
+        {
+          "line": "ランドリー",
+          "room": "全体",
+          "before": 10800,
+          "after": 0,
+          "amount": 10800,
+          "status": "検討中"
+        },
+        {
+          "line": "1階トイレの棚",
+          "room": "トイレ",
+          "before": 32470,
+          "after": 0,
+          "amount": 32470,
+          "status": "検討中",
+          "note": "未確定"
+        },
+        {
+          "line": "2階トイレの棚",
+          "room": "トイレ",
+          "before": 0,
+          "after": 0,
+          "amount": 0,
+          "status": "検討中",
+          "note": "未確定（金額なし）"
+        },
+        {
+          "line": "システムキッチン",
+          "room": "キッチン",
+          "before": 3131200,
+          "after": 2200000,
+          "amount": 931200,
+          "status": "検討中"
+        },
+        {
+          "line": "洗面台",
+          "room": "1階 洗面台",
+          "before": 664600,
+          "after": 400000,
+          "amount": 264600,
+          "removed": "AICAに変更",
+          "status": "検討中"
+        },
+        {
+          "line": "トイレ本体",
+          "room": "トイレ",
+          "before": 4000,
+          "after": 0,
+          "amount": 4000,
+          "removed": "手洗い（手洗いあり → なし）",
+          "status": "検討中"
+        },
+        {
+          "line": "トイレ手摺・ペーパーホルダー",
+          "room": "トイレ",
+          "before": 32400,
+          "after": 0,
+          "amount": 32400,
+          "status": "検討中"
+        },
+        {
+          "line": "ペーパーホルダー",
+          "room": "トイレ",
+          "before": 20000,
+          "after": 0,
+          "amount": 20000,
+          "status": "検討中",
+          "note": "「トイレ手摺・ペーパーホルダー」と重複していないか確認"
+        },
+        {
+          "line": "立水栓",
+          "room": "全体",
+          "before": 0,
+          "after": 0,
+          "amount": 0,
+          "status": "検討中",
+          "note": "未確定（金額なし）"
+        },
+        {
+          "line": "テレビドアホン",
+          "room": "全体",
+          "before": 50000,
+          "after": 0,
+          "amount": 50000,
+          "status": "検討中"
+        },
+        {
+          "line": "燃料電池用22φ",
+          "room": "全体",
+          "before": 16680,
+          "after": 0,
+          "amount": 16680,
+          "status": "検討中",
+          "note": "未確定"
+        },
+        {
+          "line": "HEMS設備工事",
+          "room": "全体",
+          "before": 200000,
+          "after": 0,
+          "amount": 200000,
+          "status": "検討中"
+        },
+        {
+          "line": "AiSEG3",
+          "room": "全体",
+          "before": 80000,
+          "after": 0,
+          "amount": 80000,
+          "status": "検討中"
+        },
+        {
+          "line": "分電盤",
+          "room": "全体",
+          "before": 0,
+          "after": 0,
+          "amount": 0,
+          "status": "検討中",
+          "note": "未確定（金額なし）"
+        },
+        {
+          "line": "TESLA POWERWALL",
+          "room": "全体",
+          "before": 2200000,
+          "after": 0,
+          "amount": 2200000,
+          "status": "検討中"
+        },
+        {
+          "line": "都市ガス工事",
+          "room": "全体",
+          "before": 285000,
+          "after": 0,
+          "amount": 285000,
+          "status": "検討中"
+        },
+        {
+          "line": "外構・照明",
+          "room": "全体",
+          "before": 340000,
+          "after": 0,
+          "amount": 340000,
+          "status": "検討中"
+        },
+        {
+          "line": "気密",
+          "room": "全体",
+          "before": 0,
+          "after": 800000,
+          "amount": -800000,
+          "status": "検討中",
+          "note": "増額"
+        },
+        {
+          "line": "各部屋 エアコン",
+          "room": "全体",
+          "before": 1440000,
+          "after": 680000,
+          "amount": 760000,
+          "status": "見送り",
+          "note": "第1版にはエアコンを入れない（第2版で入れる）"
+        },
+        {
+          "line": "壁付手摺 玄関手すり",
+          "room": "全体",
+          "before": 3900,
+          "after": 0,
+          "amount": 3900,
+          "status": "検討中"
+        },
+        {
+          "line": "ウッディSJ[L外回リ・3段]",
+          "room": "全体",
+          "before": 17700,
+          "after": 0,
+          "amount": 17700,
+          "status": "見送り",
+          "note": "階段の手すり。第1版には入れない（第2版で入れる）"
+        }
+      ],
+      "refundItems": [
+        {
+          "name": "紹介料",
+          "amount": 500000,
+          "status": "見込み"
+        },
+        {
+          "name": "長期補助金",
+          "amount": 750000,
+          "status": "見込み"
+        },
+        {
+          "name": "ゼロエミ",
+          "amount": 800000,
+          "status": "見込み"
+        }
+      ]
+    },
+    {
+      "name": "第2版",
+      "date": "2026-10-18",
+      "estimateTotal": 60014058,
+      "confirmed": 4931990,
+      "afterDeduction": 55082068,
+      "refunds": 2050000,
+      "netCost": 53032068,
+      "note": "税抜。第1版から キッチン（トクラス 220万→235万）と洗面台（AICA 40万→60万）を最新の見積に",
+      "items": [
+        {
+          "line": "外壁石貼り",
+          "room": "全体",
+          "before": 930000,
+          "after": 0,
+          "amount": 930000,
+          "status": "確定",
+          "note": "減額 90万"
+        },
+        {
+          "line": "SP建具(2階書斎)",
+          "room": "2階書斎",
+          "before": 12000,
+          "after": 0,
+          "amount": 12000,
+          "status": "確定"
+        },
+        {
+          "line": "TS建具(ガラス戸)",
+          "room": "全体",
+          "before": 13700,
+          "after": 0,
+          "amount": 13700,
+          "status": "確定"
+        },
+        {
+          "line": "片開 A1.0［ESⅠ］[天井高～2500]：1か所／単価48,500円",
+          "room": "全体",
+          "before": 11700,
+          "after": 0,
+          "amount": 11700,
+          "status": "確定"
+        },
+        {
+          "line": "片引込 M1.0［ESⅠ］・上吊：2か所／単価68,900円",
+          "room": "全体",
+          "before": 0,
+          "after": 299600,
+          "amount": -299600,
+          "status": "確定",
+          "note": "増額"
+        },
+        {
+          "line": "片引込 M1.0［ESⅠ］・上吊［天井高～2500］：7か所／単価80,900円",
+          "room": "全体",
+          "before": 404500,
+          "after": 0,
+          "amount": 404500,
+          "status": "確定"
+        },
+        {
+          "line": "付け框",
+          "room": "全体",
+          "before": 36720,
+          "after": 0,
+          "amount": 36720,
+          "status": "確定"
+        },
+        {
+          "line": "自動シャッタ",
+          "room": "全体",
+          "before": 67600,
+          "after": 0,
+          "amount": 67600,
+          "status": "確定"
+        },
+        {
+          "line": "書斎カウンター",
+          "room": "2階書斎",
+          "before": 71000,
+          "after": 0,
+          "amount": 71000,
+          "status": "確定"
+        },
+        {
+          "line": "ランドリー",
+          "room": "全体",
+          "before": 10800,
+          "after": 0,
+          "amount": 10800,
+          "status": "確定"
+        },
+        {
+          "line": "1階トイレの棚",
+          "room": "トイレ",
+          "before": 32470,
+          "after": 0,
+          "amount": 32470,
+          "status": "確定",
+          "note": "未確定"
+        },
+        {
+          "line": "2階トイレの棚",
+          "room": "トイレ",
+          "before": 0,
+          "after": 0,
+          "amount": 0,
+          "status": "検討中",
+          "note": "未確定（金額なし）"
+        },
+        {
+          "line": "システムキッチン",
+          "room": "キッチン",
+          "before": 3131200,
+          "after": 2350000,
+          "amount": 781200,
+          "status": "確定",
+          "note": "トクラス 3回目の見積（235万）"
+        },
+        {
+          "line": "洗面台",
+          "room": "1階 洗面台",
+          "before": 664600,
+          "after": 600000,
+          "amount": 64600,
+          "removed": "AICAに変更（コーリアン）",
+          "status": "確定",
+          "note": "AICA 見積を確認し直して 60万"
+        },
+        {
+          "line": "トイレ本体",
+          "room": "トイレ",
+          "before": 4000,
+          "after": 0,
+          "amount": 4000,
+          "removed": "手洗い（手洗いあり → なし）",
+          "status": "確定"
+        },
+        {
+          "line": "トイレ手摺・ペーパーホルダー",
+          "room": "トイレ",
+          "before": 32400,
+          "after": 0,
+          "amount": 32400,
+          "status": "確定"
+        },
+        {
+          "line": "ペーパーホルダー",
+          "room": "トイレ",
+          "before": 0,
+          "after": 20000,
+          "amount": -20000,
+          "status": "確定",
+          "note": "「トイレ手摺・ペーパーホルダー」と重複していないか確認"
+        },
+        {
+          "line": "立水栓",
+          "room": "全体",
+          "before": 0,
+          "after": 0,
+          "amount": 0,
+          "status": "検討中",
+          "note": "未確定（金額なし）"
+        },
+        {
+          "line": "テレビドアホン",
+          "room": "全体",
+          "before": 50000,
+          "after": 0,
+          "amount": 50000,
+          "status": "確定"
+        },
+        {
+          "line": "燃料電池用22φ",
+          "room": "全体",
+          "before": 16680,
+          "after": 0,
+          "amount": 16680,
+          "status": "検討中",
+          "note": "未確定"
+        },
+        {
+          "line": "HEMS設備工事",
+          "room": "全体",
+          "before": 200000,
+          "after": 0,
+          "amount": 200000,
+          "status": "確定"
+        },
+        {
+          "line": "AiSEG3",
+          "room": "全体",
+          "before": 80000,
+          "after": 0,
+          "amount": 80000,
+          "status": "確定"
+        },
+        {
+          "line": "分電盤",
+          "room": "全体",
+          "before": 0,
+          "after": 0,
+          "amount": 0,
+          "status": "検討中",
+          "note": "未確定（金額なし）"
+        },
+        {
+          "line": "TESLA POWERWALL",
+          "room": "全体",
+          "before": 2200000,
+          "after": 0,
+          "amount": 2200000,
+          "status": "確定"
+        },
+        {
+          "line": "都市ガス工事",
+          "room": "全体",
+          "before": 285000,
+          "after": 0,
+          "amount": 285000,
+          "status": "確定"
+        },
+        {
+          "line": "外構・照明",
+          "room": "全体",
+          "before": 340000,
+          "after": 0,
+          "amount": 340000,
+          "status": "検討中"
+        },
+        {
+          "line": "気密",
+          "room": "全体",
+          "before": 0,
+          "after": 800000,
+          "amount": -800000,
+          "status": "確定",
+          "note": "増額"
+        },
+        {
+          "line": "各部屋 エアコン",
+          "room": "全体",
+          "before": 1440000,
+          "after": 680000,
+          "amount": 760000,
+          "status": "確定"
+        },
+        {
+          "line": "壁付手摺 玄関手すり",
+          "room": "全体",
+          "before": 3900,
+          "after": 0,
+          "amount": 3900,
+          "status": "確定"
+        },
+        {
+          "line": "ウッディSJ[L外回リ・3段]",
+          "room": "全体",
+          "before": 17700,
+          "after": 0,
+          "amount": 17700,
+          "status": "検討中",
+          "note": "階段の手すり"
+        }
+      ],
+      "refundItems": [
+        {
+          "name": "紹介料",
+          "amount": 500000,
+          "status": "見込み"
+        },
+        {
+          "name": "長期補助金",
+          "amount": 750000,
+          "status": "見込み"
+        },
+        {
+          "name": "ゼロエミ",
+          "amount": 800000,
+          "status": "見込み"
+        }
+      ]
+    }
+  ]
+}

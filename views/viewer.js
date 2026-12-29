@@ -23,7 +23,7 @@ const linkHandler=`<script>
 document.addEventListener('click',event=>{
  const a=event.target.closest?.('a');
  const route=a?.getAttribute('href')?.match(/^viewer75-([a-z0-9]+)(?:#([a-z0-9-]+))?$/i);
- if(route){event.preventDefault();parent.postMessage({type:'navigate75',page:route[1],view:route[2]||''},location.origin)}
+ if(route){event.preventDefault();parent.postMessage({type:'navigate75',page:route[1],view:route[2]||''},parent.location.origin)}
 },true)
 <\/script>`;
 async function readPart(name,index,bytes,key){
@@ -36,7 +36,7 @@ async function readPart(name,index,bytes,key){
 async function load(){
  controller?.abort();controller=new AbortController();
  const {signal}=controller;
- frame.hidden=true;frame.onload=null;frame.src='about:blank';document.body.classList.remove('show');
+ frame.hidden=true;frame.onload=null;frame.srcdoc='';document.body.classList.remove('show');
  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
  let [raw,name,view='']=location.hash.slice(1).split('/');
  token=valid(raw)?raw:'';
@@ -66,9 +66,10 @@ async function load(){
   if(signal.aborted)return;
   urls=items.map(blob=>URL.createObjectURL(blob));
   const doc=source.replace(/__IMAGE75_(\d+)__/g,(_,i)=>urls[+i]).replace(/<!doctype html>/i,m=>m+'<meta name="referrer" content="no-referrer">'+linkHandler);
-  const url=URL.createObjectURL(new Blob([doc],{type:'text/html;charset=utf-8'}));urls.push(url);
+  const fragment=view&&/^[a-z0-9-]+$/i.test(view)?'#'+view:'';
+  const content=doc.replaceAll('window.location?.hash',"(window.location.hash||"+JSON.stringify(fragment)+")");
   frame.onload=()=>{if(!signal.aborted)frame.contentWindow.focus()};
-  frame.src=url+(view&&/^[a-z0-9-]+$/i.test(view)?'#'+view:'');frame.hidden=false;
+  frame.srcdoc=content;frame.hidden=false;
   $('menu').hidden=true;$('back').hidden=false;document.body.classList.add('show')
  }catch(e){
   if(signal.aborted)return;
